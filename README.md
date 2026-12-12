@@ -361,6 +361,46 @@ Strategi kerja Full-Stack: **FS1 memegang pengembangan inti dan integrasi utama*
 
 **Di luar cakupan utama:** chatbot yang berjalan langsung di WhatsApp/Telegram, hosting LLM open-source lokal, dan model analisis sentimen ulasan pelanggan.
 
+### Hasil Perbandingan Model & Evaluasi Intent Classification
+
+Eksperimen klasifikasi intent didokumentasikan pada `gen-ai/intent_pipeline/` (`02_baseline_tfidf.ipynb`, `03_finetune_indobert.ipynb`, dan `04_calibration_and_threshold.ipynb`).
+
+- **Dataset & Split:** Dataset sintetis berlabel (bukan log percakapan pelanggan asli) dengan 5 kelas intent (`tanya_menu`, `tanya_toko`, `ulasan`, `pesan`, `lainnya`). Setelah pembersihan dan deduplikasi: `train` = 3.721, `val` = 789, `test` = 1.166 (frame kalimat berbeda dari train), dan `test_hard` = 100 (multi-intent, singkatan, typo, dan *hard negative*).
+
+#### Perbandingan Model (Macro F1 & Recall Kelas Kritis)
+
+| Model | Pendekatan / Konfigurasi | Val Macro F1 | Test Macro F1 (n=1.166) | Test Hard Macro F1 (n=100) | Recall `ulasan` (test / hard) | Recall `pesan` (test / hard) |
+|---|---|---|---|---|---|---|
+| Logistic Regression | TF-IDF word+char (`C=0.1`) | 1.0000 | 0.7869 | 0.7909 | 0.724 / 0.700 | 0.803 / 0.800 |
+| LinearSVC | TF-IDF word+char (`C=0.1`) | 1.0000 | 0.8202 | 0.8222 | 0.770 / 0.800 | 0.838 / 0.850 |
+| IndoBERT | `indobenchmark/indobert-base-p1` (seed 42, 4 epoch) | 0.9960 | 0.9236 | 0.8680 | 0.946 / 0.950 | 0.906 / 0.900 |
+| **IndoBERTweet (Terpilih)** | `indolem/indobertweet-base-uncased` (seed 42, 4 epoch, `max_len=48`) | **1.0000** | **0.9408** | **0.9270** | **0.941 / 1.000** | **0.957 / 1.000** |
+
+#### Evaluasi Per Kelas — Model Terpilih (`IndoBERTweet`)
+
+| Kelas Intent | `test` Precision | `test` Recall | `test` F1 (n=1.166) | `test_hard` Precision | `test_hard` Recall | `test_hard` F1 (n=100) |
+|---|---|---|---|---|---|---|
+| `tanya_menu` | 0.941 | 0.957 | 0.949 | 0.950 | 0.950 | 0.950 |
+| `tanya_toko` | 0.905 | 0.940 | 0.922 | 0.833 | 1.000 | 0.909 |
+| `ulasan` | 0.934 | 0.941 | 0.938 | 0.909 | 1.000 | 0.952 |
+| `pesan` | 0.991 | 0.957 | 0.974 | 1.000 | 1.000 | 1.000 |
+| `lainnya` | 0.935 | 0.906 | 0.921 | 1.000 | 0.700 | 0.824 |
+| **Macro Avg** | **0.941** | **0.941** | **0.941** | **0.938** | **0.930** | **0.927** |
+
+#### Kalibrasi Probabilitas & Ambang Confidence
+
+- **Temperature Scaling:** Dikalibrasi pada split terstratifikasi 20% `test` (`n=233`) menghasilkan `T = 1.3474` (`gen-ai/intent_pipeline/models/calibration.json`).
+  - Holdout `test_eval` (80% `test`, `n=933`): NLL `0.2138 → 0.1912`, ECE `0.0375 → 0.0177`, Brier `0.0983 → 0.0930`.
+  - `test_hard` (`n=100`): NLL `0.3526 → 0.3019`, ECE `0.0472 → 0.0265`, Brier `0.1233 → 0.1223`.
+- **Confidence Threshold (`0.80`):** Prediksi dengan confidence `< 0.80` diarahkan ke intent fallback `klarifikasi`.
+  - Pada `test_eval`: coverage `93.14%` (869/933), akurasi prediksi diterima `96.78%`, menangkap `26/54` kesalahan prediksi.
+  - Pada `test_hard`: coverage `93.00%` (93/100), akurasi prediksi diterima `95.70%`, menangkap `3/7` kesalahan prediksi.
+
+#### Alasan Pemilihan & Keterbatasan
+
+- **Alasan Pemilihan:** `IndoBERTweet` unggul konsisten di `test` (Macro F1 `0.9408`) dan terutama `test_hard` (`0.9270`, unggul +5,9 poin dari `IndoBERT` dan +10,5 poin dari `LinearSVC`) karena pretraining pada teks media sosial Indonesia lebih tangguh terhadap bahasa kasual, singkatan, dan typo. Recall kelas kritis (`ulasan` dan `pesan`) mencapai `1.000` pada `test_hard`.
+- **Keterbatasan:** (1) Pelatihan dan evaluasi masih menggunakan dataset sintetis sehingga perlu validasi ulang saat data percakapan pelanggan nyata tersedia; (2) pada `test_hard`, recall kelas `lainnya` masih `0.700` (6 dari 7 kesalahan adalah pesan *hard negative* yang terklasifikasi ke intent domain); (3) eksperimen transformer baru dijalankan pada 1 seed (`seed=42`) dan ukuran bobot model (~422 MB) lebih berat dibanding baseline TF-IDF.
+
 ---
 
 ## 5.3 Data Science

@@ -1,0 +1,23 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Large model weights & archives (>100 MB GitHub limit)
+*.zip
+*.safetensors
+*.bin
+*.pt
+*.pth
+
+# Local MCP Toolbox binaries & runtime logs
+rag_service/bin/
+*.log

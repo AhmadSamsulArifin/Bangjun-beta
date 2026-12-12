@@ -1,0 +1,147 @@
+# ==============================================================================
+# Konfigurasi googleapis/mcp-toolbox (Format Flat v1.0+) — Bangjun Digital Hub
+# Mendukung pencarian semantik (embeddedBy Gemini) + SQL terstruktur (Hybrid RAG)
+# ==============================================================================
+
+kind: source
+name: bangjun-pg
+type: postgres
+host: ${PGHOST:127.0.0.1}
+port: ${PGPORT:5432}
+database: ${PGDATABASE:bangjun_dev}
+user: ${PGUSER:postgres}
+password: ${PGPASSWORD:}
+queryParams:
+  sslmode: ${PGSSLMODE:prefer}
+---
+kind: embeddingModel
+name: gemini-embedder
+type: gemini
+model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+apiKey: ${GOOGLE_API_KEY}
+dimension: 768
+---
+kind: tool
+name: search_menu_and_sauces_semantic
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Cari informasi deskripsi menu makanan, rekomendasi, porsi, serta karakter rasa
+  dan tingkat kepedasan 11 varian saus Kedai Bangjun menggunakan kesamaan semantik (vector search).
+parameters:
+  - name: query_text
+    type: string
+    description: Pertanyaan atau kata kunci pencarian menu/saus dalam bahasa Indonesia.
+    embeddedBy: gemini-embedder
+statement: |
+  SELECT
+    k.chunk_id,
+    k.doc_type,
+    k.title,
+    k.category,
+    COALESCE(m.price, k.price_rp) AS price_rp,
+    COALESCE(m.available, TRUE) AS available_now,
+    k.has_sauce,
+    k.spice_level,
+    k.is_verified,
+    k.content,
+    ROUND(rag_cosine_similarity(k.embedding, $1)::numeric, 4) AS similarity
+  FROM rag_kb_chunks k
+  LEFT JOIN menu_items m ON LOWER(m.name) = LOWER(k.title)
+  WHERE k.doc_type IN ('menu', 'sauce')
+  ORDER BY similarity DESC
+  LIMIT 6;
+---
+kind: tool
+name: filter_catalog_by_price_or_category
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Daftar katalog menu dan harga resmi Kedai Bangjun (termasuk status ketersediaan stok live
+  dari tabel menu_items jika ada) dengan filter opsional batas harga maksimum dan kata kunci kategori/nama.
+  Gunakan ini untuk pertanyaan daftar menu lengkap, menu termurah, menu di bawah harga tertentu, atau cek stok habis.
+parameters:
+  - name: max_price_rp
+    type: integer
+    description: Batas harga maksimum dalam Rupiah (isi 1000000 jika tidak ada batas harga).
+  - name: keyword
+    type: string
+    description: Kata kunci kategori atau nama menu (isi string kosong '' untuk menampilkan semua kategori).
+statement: |
+  SELECT
+    k.title AS menu_name,
+    k.category,
+    COALESCE(m.price, k.price_rp) AS price_rp,
+    COALESCE(m.available, TRUE) AS available_now,
+    COALESCE(m.has_sauce, k.has_sauce) AS has_sauce,
+    k.content AS detail
+  FROM rag_kb_chunks k
+  LEFT JOIN menu_items m ON LOWER(m.name) = LOWER(k.title)
+  WHERE k.doc_type = 'menu'
+    AND k.price_rp IS NOT NULL
+    AND COALESCE(m.price, k.price_rp) <= $1
+    AND (
+      $2 = ''
+      OR LOWER(k.title) LIKE '%' || LOWER($2) || '%'
+      OR LOWER(k.category) LIKE '%' || LOWER($2) || '%'
+      OR LOWER(k.content) LIKE '%' || LOWER($2) || '%'
+    )
+  ORDER BY COALESCE(m.price, k.price_rp) ASC, k.title ASC
+  LIMIT 25;
+---
+kind: tool
+name: search_store_and_faq_semantic
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Cari informasi seputar Kedai Bangjun (fasilitas seperti WiFi/parkir/musholla/colokan,
+  kebijakan takeaway, custom pedas, minuman, delivery, pembayaran, dan FAQ umum) secara semantik.
+parameters:
+  - name: query_text
+    type: string
+    description: Pertanyaan pelanggan mengenai fasilitas, kebijakan, atau FAQ kedai.
+    embeddedBy: gemini-embedder
+statement: |
+  SELECT
+    chunk_id,
+    doc_type,
+    title,
+    category,
+    is_verified,
+    content,
+    ROUND(rag_cosine_similarity(embedding, $1)::numeric, 4) AS similarity
+  FROM rag_kb_chunks
+  WHERE doc_type IN ('store_info', 'faq')
+  ORDER BY similarity DESC
+  LIMIT 5;
+---
+kind: tool
+name: get_store_operational_summary
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Ambil informasi resmi jam buka operasional lengkap Senin-Minggu (WITA), alamat lengkap
+  Kedai Bangjun di Samarinda, kontak WhatsApp admin, serta metode pembayaran resmi.
+parameters: []
+statement: |
+  SELECT
+    chunk_id,
+    title,
+    category,
+    is_verified,
+    content
+  FROM rag_kb_chunks
+  WHERE doc_type = 'store_info'
+  ORDER BY chunk_id ASC;
+---
+kind: toolset
+name: menu_toolset
+tools:
+  - search_menu_and_sauces_semantic
+  - filter_catalog_by_price_or_category
+---
+kind: toolset
+name: store_toolset
+tools:
+  - get_store_operational_summary
+  - search_store_and_faq_semantic
