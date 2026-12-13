@@ -13,16 +13,18 @@ from __future__ import annotations
 import asyncio
 import hmac
 import logging
+import time
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import Depends, FastAPI, HTTPException, Security, status
+from fastapi import Depends, FastAPI, HTTPException, Response, Security, status
 from fastapi.responses import JSONResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field, field_validator
 
 from . import prompts
 from .agents import BangjunAdkService, UpstreamAiError
+from .cache import PopularAnswerCache
 from .config import Settings
 from .router import IntentRouter
 
@@ -93,6 +95,10 @@ class HealthResponse(BaseModel):
     gemini_configured: bool = Field(..., examples=[True])
     gemini_model: str = Field(..., examples=["gemini-2.5-flash"])
     prompt_version: str = Field(..., examples=[prompts.PROMPT_VERSION])
+    cache_enabled: bool = Field(default=True, examples=[True])
+    cache_entries: int = Field(default=0, examples=[12])
+    cache_hits: int = Field(default=0, examples=[40])
+    cache_misses: int = Field(default=0, examples=[15])
 
 
 class ServiceContainer:
@@ -103,10 +109,17 @@ class ServiceContainer:
         settings: Settings | None = None,
         router: IntentRouter | None = None,
         adk_service: BangjunAdkService | None = None,
+        answer_cache: PopularAnswerCache | None = None,
     ) -> None:
         self.settings = settings or Settings.from_env()
         self.router = router or IntentRouter(owner_wa_display=self.settings.owner_whatsapp_display)
         self.adk_service = adk_service or BangjunAdkService(self.settings)
+        self.answer_cache = answer_cache or PopularAnswerCache(
+            enabled=self.settings.cache_enabled,
+            ttl_seconds=self.settings.cache_ttl_seconds,
+            dynamic_menu_ttl_seconds=self.settings.cache_dynamic_menu_ttl_seconds,
+            max_entries=self.settings.cache_max_entries,
+        )
 
 
 def create_app(container: ServiceContainer | None = None) -> FastAPI:
@@ -170,6 +183,7 @@ def create_app(container: ServiceContainer | None = None) -> FastAPI:
             and c.settings.google_api_key != "your_gemini_api_key_here"
         )
         mcp_ok = await asyncio.to_thread(c.adk_service.toolbox_manager.is_reachable)
+        c_stats = c.answer_cache.stats()
         return HealthResponse(
             status="ok" if router_ok else "degraded",
             router_loaded=router_ok,
@@ -177,13 +191,17 @@ def create_app(container: ServiceContainer | None = None) -> FastAPI:
             gemini_configured=gemini_ok,
             gemini_model=c.settings.gemini_model,
             prompt_version=prompts.PROMPT_VERSION,
+            cache_enabled=c_stats["enabled"],
+            cache_entries=c_stats["entries"],
+            cache_hits=c_stats["hits"],
+            cache_misses=c_stats["misses"],
         )
 
     @app.post(
         "/chat",
         response_model=ChatResponse,
         tags=["Chat"],
-        summary="Proses pesan pelanggan Kedai Bangjun (Intent Routing + Agentic RAG + Eskalasi Keluhan)",
+        summary="Proses pesan pelanggan Kedai Bangjun (Intent Routing + Agentic RAG + Smart Operational + Cache)",
         responses={
             401: {"description": "X-API-Key tidak valid"},
             422: {"description": "Input pesan kosong atau melebihi 300 karakter"},
@@ -193,15 +211,35 @@ def create_app(container: ServiceContainer | None = None) -> FastAPI:
     )
     async def chat_endpoint(
         payload: ChatRequest,
+        response: Response,
         _auth: None = Depends(verify_api_key),
     ) -> Any:
+        t0 = time.perf_counter()
         c: ServiceContainer = app.state.container
 
-        # 1. Klasifikasi & routing via IndoBERTweet terkalibrasi (non-blocking thread)
+        # 0. Cek cache jawaban populer (otomatis BYPASS untuk query real-time: buka/tutup, dapur, stok)
+        cached, cache_policy = c.answer_cache.get(payload.message)
+        if cached is not None:
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            response.headers["X-Cache"] = "HIT"
+            response.headers["X-Cache-Policy"] = cached.policy
+            response.headers["X-Response-Time-Ms"] = f"{elapsed_ms:.2f}"
+            return ChatResponse(
+                intent=cached.intent,
+                confidence=cached.confidence,
+                answer=cached.answer,
+                escalate=cached.escalate,
+            )
+
+        # 1. Klasifikasi & routing via IndoBERTweet terkalibrasi + operational guardrails
         decision = await asyncio.to_thread(c.router.route, payload.message)
 
         # 2. Jalur deterministik tanpa LLM (keluhan, ulasan positif, pesan, lainnya/OOC, klarifikasi)
         if decision.target == "direct_reply":
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
+            response.headers["X-Cache"] = "BYPASS"
+            response.headers["X-Cache-Policy"] = "direct_reply"
+            response.headers["X-Response-Time-Ms"] = f"{elapsed_ms:.2f}"
             return ChatResponse(
                 intent=decision.intent,
                 confidence=decision.confidence,
@@ -213,8 +251,13 @@ def create_app(container: ServiceContainer | None = None) -> FastAPI:
         try:
             answer = await c.adk_service.ask(decision.target, payload.message)
         except UpstreamAiError as exc:
+            elapsed_ms = (time.perf_counter() - t0) * 1000.0
             return JSONResponse(
                 status_code=exc.status_code,
+                headers={
+                    "X-Cache": "BYPASS",
+                    "X-Response-Time-Ms": f"{elapsed_ms:.2f}",
+                },
                 content={
                     "error": {
                         "code": "GENAI_TIMEOUT" if exc.status_code == 504 else "GENAI_UNAVAILABLE",
@@ -222,6 +265,20 @@ def create_app(container: ServiceContainer | None = None) -> FastAPI:
                     }
                 },
             )
+
+        # 4. Simpan ke cache berjenjang bila bukan query real-time
+        stored_policy = c.answer_cache.set(
+            payload.message,
+            intent=decision.intent,
+            confidence=decision.confidence,
+            answer=answer,
+            escalate=False,
+            normalized_text=decision.normalized_text,
+        )
+        elapsed_ms = (time.perf_counter() - t0) * 1000.0
+        response.headers["X-Cache"] = "BYPASS" if (cache_policy == "bypass" or stored_policy == "bypass") else "MISS"
+        response.headers["X-Cache-Policy"] = stored_policy
+        response.headers["X-Response-Time-Ms"] = f"{elapsed_ms:.2f}"
 
         return ChatResponse(
             intent=decision.intent,

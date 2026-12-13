@@ -18,7 +18,7 @@ from google.adk.runners import InMemoryRunner
 from google.genai import types
 from toolbox_adk import ToolboxToolset
 
-from . import prompts
+from . import operational, prompts
 from .config import RAG_SERVICE_DIR, Settings, sync_pg_env_from_database_url
 
 logger = logging.getLogger("bangjun.rag.agents")
@@ -154,7 +154,7 @@ class BangjunAdkService:
 
         gen_cfg = types.GenerateContentConfig(
             temperature=0.2,
-            max_output_tokens=360,
+            max_output_tokens=420,
         )
 
         self._menu_toolset = ToolboxToolset(
@@ -168,7 +168,7 @@ class BangjunAdkService:
 
         menu_agent = Agent(
             name="bangjun_menu_agent",
-            description="Spesialis informasi menu, harga, ketersediaan, dan 11 varian saus Kedai Bangjun.",
+            description="Spesialis informasi menu, harga, ketersediaan, 11 varian saus, best seller transaksi, dan budget builder Kedai Bangjun.",
             model=self.settings.gemini_model,
             instruction=prompts.build_menu_agent_instruction(self.settings.owner_whatsapp_display),
             tools=[self._menu_toolset],
@@ -176,10 +176,10 @@ class BangjunAdkService:
         )
         store_agent = Agent(
             name="bangjun_store_agent",
-            description="Spesialis informasi jam operasional, lokasi, pembayaran, fasilitas, dan FAQ Kedai Bangjun.",
+            description="Spesialis status buka/tutup live WITA, kesibukan dapur real-time, jam operasional, lokasi, pembayaran, fasilitas, dan FAQ Kedai Bangjun.",
             model=self.settings.gemini_model,
             instruction=prompts.build_store_agent_instruction(self.settings.owner_whatsapp_display),
-            tools=[self._store_toolset],
+            tools=[self._store_toolset, operational.get_live_store_status_wita],
             generate_content_config=gen_cfg,
         )
 

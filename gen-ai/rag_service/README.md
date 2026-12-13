@@ -9,9 +9,10 @@ Express Backend (POST /api/v1/chat, Timeout 15s)
    │  POST /chat  +  Header: X-API-Key
    ▼
 FastAPI Service (rag_service/app/main.py)
-   ├─ 1. Guard & Calibrated IndoBERTweet Router (intent_pipeline/classify.py, T=1.3474, thr=0.80)
+   ├─ 0. PopularAnswerCache (In-Memory LRU + Tiered TTL: 10m FAQ/menu, 5m best-seller/budget, BYPASS real-time)
+   ├─ 1. Guard & Calibrated IndoBERTweet Router + Smart Operational Guardrails (intent_pipeline/classify.py, T=1.3474, thr=0.80)
    │     ├─ tanya_menu  ──► MenuAgent (google-adk) ──────┐
-   │     ├─ tanya_toko  ──► StoreInfoAgent (google-adk) ─┼─► ToolboxToolset (toolbox-adk)
+   │     ├─ tanya_toko  ──► StoreInfoAgent (google-adk) ─┼─► ToolboxToolset (toolbox-adk) + Live WITA Clock Tool
    │     ├─ ulasan      ──► Sub-Router Ulasan:           │        │
    │     │                    ├─ Komplain -> intent="keluhan", escalate=true (WA tombol UI)
    │     │                    └─ Pujian   -> intent="ulasan",  escalate=false
@@ -21,7 +22,10 @@ FastAPI Service (rag_service/app/main.py)
    ▼
 MCP Toolbox Server (googleapis/mcp-toolbox v1.0, mcp/tools.yaml)
    ├─ Embedded Semantic Search (embeddedBy: gemini-embedding-001, 768-dim)
-   └─ Hybrid Read-Only SQL (rag_kb_chunks + live menu_items)
+   ├─ Hybrid Read-Only SQL (rag_kb_chunks + live menu_items)
+   ├─ Best Seller Transaksi 7-30 Hari (order_items + orders paid + available=true)
+   ├─ Budget Builder Deterministik (kombinasi menu utama + camilan <= budget)
+   └─ Kesibukan Dapur Real-Time (orders hari ini WITA berstatus baru/diproses)
    ▼
 PostgreSQL (Neon Serverless pgvector / PostgreSQL 13+ Lokal)
 ```
@@ -75,4 +79,4 @@ docker run -p 7860:7860 --env-file rag_service/.env bangjun-rag-service
 - **Model Klasifikasi Intent:** `indolem/indobertweet-base-uncased` (fine-tuned + temperature scaling `T=1.3474`, ambang `0.80`).
 - **Framework Agent & MCP:** `google-adk`, `toolbox-adk`, dan `googleapis/mcp-toolbox` v1.0.0.
 - **Model Generatif & Embedding:** Google Gemini API (`gemini-2.5-flash` & `gemini-embedding-001`, 768 dimensi).
-- **Versi Prompt Terstruktur:** `PROMPT_VERSION = 1.1.0` (`rag_service/app/prompts.py`).
+- **Versi Prompt Terstruktur:** `PROMPT_VERSION = 1.2.0` (`rag_service/app/prompts.py`).

@@ -2,6 +2,7 @@ fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 pydantic>=2.10.0
 python-dotenv>=1.0.1
+tzdata>=2024.1
 google-adk>=1.0.0
 toolbox-adk>=0.1.0
 toolbox-core>=0.1.0

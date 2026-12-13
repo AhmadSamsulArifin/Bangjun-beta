@@ -84,6 +84,58 @@ _STRONG_ORDER_COMPLAINT_RE = re.compile(
     re.IGNORECASE,
 )
 
+# Penanda keluhan atas pesanan pribadi pelanggan (untuk membedakan komplain vs tanya antrean dapur)
+_PERSONAL_ORDER_COMPLAINT_RE = re.compile(
+    r"\b(pesanan\s+saya|orderan\s+saya|pesanan\s+ku|pesananku|orderanku|makanan\s+saya|udah\s+pesan|sudah\s+pesan|udah\s+nunggu|sudah\s+nunggu)\b"
+    r"|\b(lama\s+banget|kelamaan|kecewa|kapok|parah|komplain|keluhan|protes)\b"
+    r"|\b(belum|ga|tidak)\s+(datang|sampai|nyampe|diantar|dibikin|diproses|keluar)\b",
+    re.IGNORECASE,
+)
+
+# Guard negatif agar topik non-kuliner (OOC) tidak pernah tertangkap oleh rule Budget Builder
+_NON_FOOD_TOPIC_RE = re.compile(
+    r"\b(laptop|komputer|pc|gaming|hp|handphone|smartphone|iphone|android|motor|mobil|sepeda)\b"
+    r"|\b(bitcoin|ethereum|crypto|kripto|saham|investasi|emas|forex)\b"
+    r"|\b(hotel|penginapan|kost|kosan|tiket|pesawat|kereta|bioskop|film|konser)\b"
+    r"|\b(baju|kaos|celana|sepatu|tas|skincare|parfum|python|javascript|coding|integral|juta)\b",
+    re.IGNORECASE,
+)
+
+# Smart Operational Guardrail #1: Pertanyaan kesibukan dapur & estimasi waktu masak (-> store_agent)
+_KITCHEN_BUSYNESS_RE = re.compile(
+    r"\b(lagi\s+(rame|ramai|padat|sibuk|antri|antre|penuh))\b"
+    r"|\b(rame|ramai|padat)\s+(ga|nggak|gak|tidak|kah|banget)?\s*\??"
+    r"|\b(antre|antri|antrean|antrian)\s*(dapur|panjang|padat|lama|ga|nggak|gak)?\b"
+    r"|\bdapur\b.*\b(sibuk|rame|ramai|padat|antre|antri|lama)\b"
+    r"|\bmasak(?:nya)?\s+(lama|cepat|cepet)\s*(ga|nggak|gak|tidak)?\b"
+    r"|\b(estimasi|perkiraan)\s+(masak|tunggu|nunggu|antre|antri)\b"
+    r"|\b(nunggu|tunggu)\s+berapa\s+lama\b",
+    re.IGNORECASE,
+)
+
+# Smart Operational Guardrail #2: Pertanyaan status buka/tutup live WITA (-> store_agent)
+_LIVE_OPEN_STATUS_RE = re.compile(
+    r"\b(sekarang|skrg|saat\s+ini|jam\s+segini|hari\s+ini|lagi|masih|udah|sudah)\b.*\b(buka|tutup|operasional)\b"
+    r"|\b(buka|tutup)\b.*\b(sekarang|skrg|saat\s+ini|jam\s+segini|hari\s+ini|lagi)\b"
+    r"|\bbuka\s+lagi\s+jam\s+berapa\b",
+    re.IGNORECASE,
+)
+
+# Smart Operational Guardrail #3: Budget Builder / Paket Hemat mahasiswa (-> menu_agent)
+_BUDGET_MENU_RE = re.compile(
+    r"\b(paket\s+hemat|hemat\s+mahasiswa|menu\s+hemat|rekomendasi\s+hemat)\b"
+    r"|\b(kenyang|makan)\s*[\+&]?\s*(dan|sama|plus)?\s*c[ae]milan\b"
+    r"|\b(budget|bajet|uang|duit|punya|modal|saldo|kantong)\b.*(\brp\.?\s*\d{1,3}(?:[.,]\d{3})?|\b\d{1,3}\s*(?:rb|ribu|k)\b)"
+    r"|\b(\brp\.?\s*\d{1,3}(?:[.,]\d{3})?|\d{1,3}\s*(?:rb|ribu|k)\b).*\b(kenyang|makan|c[ae]milan|paket|hemat|menu|dapat\s+apa|dapet\s+apa|beli\s+apa|bisa\s+beli)\b",
+    re.IGNORECASE,
+)
+
+# Smart Operational Guardrail #4: Best seller / menu terlaris (-> menu_agent)
+_BEST_SELLER_RE = re.compile(
+    r"\b(best\s*seller|menu\s+terlaris|paling\s+laris|paling\s+laku|top\s+menu|paling\s+banyak\s+dipesan)\b",
+    re.IGNORECASE,
+)
+
 
 def is_complaint_review(raw_text: str, normalized_text: str) -> bool:
     """Deteksi apakah pesan berlabel 'ulasan' merupakan keluhan pelanggan (wajib eskalasi)."""
@@ -104,6 +156,22 @@ def is_pure_greeting(normalized_text: str) -> bool:
 def is_bulk_or_reservation(raw_text: str, normalized_text: str) -> bool:
     """Cek apakah intent 'pesan' merujuk ke reservasi meja atau pesanan jumlah besar."""
     return bool(_RESERVATION_RE.search(f"{raw_text} {normalized_text}"))
+
+
+def is_kitchen_busyness_query(raw_text: str, normalized_text: str) -> bool:
+    """Deteksi pertanyaan kesibukan dapur / antrean / estimasi masak (bukan keluhan pesanan pribadi)."""
+    combined = f"{raw_text} {normalized_text}".strip()
+    if _PERSONAL_ORDER_COMPLAINT_RE.search(combined) or _STRONG_ORDER_COMPLAINT_RE.search(combined):
+        return False
+    return bool(_KITCHEN_BUSYNESS_RE.search(combined))
+
+
+def is_budget_menu_query(raw_text: str, normalized_text: str) -> bool:
+    """Deteksi pertanyaan rekomendasi paket hemat / budget builder kuliner Kedai Bangjun."""
+    combined = f"{raw_text} {normalized_text}".strip()
+    if _NON_FOOD_TOPIC_RE.search(combined) or _OUT_OF_SCOPE_RE.search(combined):
+        return False
+    return bool(_BUDGET_MENU_RE.search(combined))
 
 
 @dataclass(frozen=True)
@@ -173,10 +241,17 @@ class IntentRouter:
         # 3. Prioritaskan recall keluhan pelanggan (Mitigasi Risiko #2 Project Plan):
         #    Kalimat komplain pesanan sering memuat nama menu + kata "saya pesan ...", sehingga
         #    probabilitas terbagi antara 'pesan'/'tanya_menu' dan 'ulasan'.
+        #    Catatan: hindari salah-eskalasi pertanyaan kesibukan dapur ("masaknya lama nggak?").
         ulasan_prob = float(probs.get("ulasan", 0.0))
+        kitchen_busy_q = is_kitchen_busyness_query(message, norm_text)
         if (
             _STRONG_ORDER_COMPLAINT_RE.search(combined_text)
-            or (intent == "klarifikasi" and ulasan_prob >= 0.20 and is_complaint_review(message, norm_text))
+            or (
+                not kitchen_busy_q
+                and intent == "klarifikasi"
+                and ulasan_prob >= 0.20
+                and is_complaint_review(message, norm_text)
+            )
         ):
             return RouteDecision(
                 target="direct_reply",
@@ -199,6 +274,53 @@ class IntentRouter:
                 normalized_text=norm_text,
                 direct_answer=prompts.template_out_of_context(),
             )
+
+        # 4b. Smart Operational Guardrails: pastikan query operasional baru (kesibukan dapur,
+        #     budget builder / paket hemat, best seller, status buka/tutup live WITA) tidak
+        #     terhalang misclassification atau low confidence dari model dataset awal.
+        if kitchen_busy_q and intent != "ulasan":
+            store_conf = round(max(float(probs.get("tanya_toko", 0.0)), 0.85), 4)
+            return RouteDecision(
+                target="store_agent",
+                intent="tanya_toko",
+                raw_intent=raw_intent,
+                confidence=store_conf,
+                escalate=False,
+                normalized_text=norm_text,
+            )
+
+        if is_budget_menu_query(message, norm_text):
+            menu_conf = round(max(float(probs.get("tanya_menu", 0.0)), 0.85), 4)
+            return RouteDecision(
+                target="menu_agent",
+                intent="tanya_menu",
+                raw_intent=raw_intent,
+                confidence=menu_conf,
+                escalate=False,
+                normalized_text=norm_text,
+            )
+
+        if intent in ("klarifikasi", "lainnya"):
+            if _BEST_SELLER_RE.search(combined_text) and not _NON_FOOD_TOPIC_RE.search(combined_text):
+                menu_conf = round(max(float(probs.get("tanya_menu", 0.0)), 0.85), 4)
+                return RouteDecision(
+                    target="menu_agent",
+                    intent="tanya_menu",
+                    raw_intent=raw_intent,
+                    confidence=menu_conf,
+                    escalate=False,
+                    normalized_text=norm_text,
+                )
+            if _LIVE_OPEN_STATUS_RE.search(combined_text) and not _NON_FOOD_TOPIC_RE.search(combined_text):
+                store_conf = round(max(float(probs.get("tanya_toko", 0.0)), 0.85), 4)
+                return RouteDecision(
+                    target="store_agent",
+                    intent="tanya_toko",
+                    raw_intent=raw_intent,
+                    confidence=store_conf,
+                    escalate=False,
+                    normalized_text=norm_text,
+                )
 
         # 5. Low confidence (< 0.80) -> minta klarifikasi sopan
         if intent == "klarifikasi":

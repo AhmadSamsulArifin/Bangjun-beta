@@ -61,6 +61,10 @@ class Settings:
     auto_start_mcp_toolbox: bool
     agent_timeout_seconds: float
     owner_whatsapp_display: str
+    cache_enabled: bool = True
+    cache_ttl_seconds: int = 600
+    cache_dynamic_menu_ttl_seconds: int = 300
+    cache_max_entries: int = 256
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -78,4 +82,8 @@ class Settings:
             auto_start_mcp_toolbox=os.getenv("AUTO_START_MCP_TOOLBOX", "true").strip().lower() in ("1", "true", "yes"),
             agent_timeout_seconds=float(os.getenv("AGENT_TIMEOUT_SECONDS", "12.0")),
             owner_whatsapp_display=os.getenv("OWNER_WHATSAPP_DISPLAY", "0823-4465-4743").strip(),
+            cache_enabled=os.getenv("CACHE_ENABLED", "true").strip().lower() in ("1", "true", "yes"),
+            cache_ttl_seconds=int(os.getenv("CACHE_TTL_SECONDS", "600")),
+            cache_dynamic_menu_ttl_seconds=int(os.getenv("CACHE_DYNAMIC_MENU_TTL_SECONDS", "300")),
+            cache_max_entries=int(os.getenv("CACHE_MAX_ENTRIES", "256")),
         )

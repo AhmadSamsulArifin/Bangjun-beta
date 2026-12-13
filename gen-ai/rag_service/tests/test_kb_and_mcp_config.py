@@ -57,15 +57,38 @@ def test_mcp_tools_yaml_structure_and_binary_validation():
     kinds = [d["kind"] for d in docs if d]
     assert "source" in kinds
     assert "embeddingModel" in kinds
-    assert kinds.count("tool") == 4
+    assert kinds.count("tool") == 7
     assert kinds.count("toolset") == 2
 
+    tools_by_name = {d["name"]: d for d in docs if d and d["kind"] == "tool"}
     toolsets = {d["name"]: d["tools"] for d in docs if d and d["kind"] == "toolset"}
     assert set(toolsets.keys()) == {"menu_toolset", "store_toolset"}
-    assert "search_menu_and_sauces_semantic" in toolsets["menu_toolset"]
-    assert "filter_catalog_by_price_or_category" in toolsets["menu_toolset"]
-    assert "get_store_operational_summary" in toolsets["store_toolset"]
-    assert "search_store_and_faq_semantic" in toolsets["store_toolset"]
+    assert set(toolsets["menu_toolset"]) == {
+        "search_menu_and_sauces_semantic",
+        "filter_catalog_by_price_or_category",
+        "get_best_seller_menu",
+        "build_budget_meal_combos",
+    }
+    assert set(toolsets["store_toolset"]) == {
+        "get_store_operational_summary",
+        "search_store_and_faq_semantic",
+        "get_kitchen_busyness_realtime",
+    }
+
+    # Pastikan seluruh tool baru bersifat read-only SQL dan memenuhi filter bisnis wajib
+    best_seller_sql = tools_by_name["get_best_seller_menu"]["statement"]
+    assert "order_items" in best_seller_sql
+    assert "m.available = TRUE" in best_seller_sql
+    assert "payment_status = 'paid'" in best_seller_sql
+
+    kitchen_sql = tools_by_name["get_kitchen_busyness_realtime"]["statement"]
+    assert "('baru', 'diproses')" in kitchen_sql
+    assert "Asia/Makassar" in kitchen_sql
+
+    budget_sql = tools_by_name["build_budget_meal_combos"]["statement"]
+    assert "COALESCE(m.available, TRUE) = TRUE" in budget_sql
+    assert "total_price_rp" in budget_sql
+    assert "remaining_budget_rp" in budget_sql
 
     # Validasi langsung menggunakan binary resmi googleapis/mcp-toolbox v1.0.0 jika tersedia
     if TOOLBOX_EXE.exists():
