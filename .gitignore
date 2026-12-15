@@ -24,3 +24,6 @@ Thumbs.db
 .idea/
 
 data-science/.venv/
+gen-ai/intent_pipeline/models/IndoBERT_seed42/model.safetensors
+gen-ai/intent_pipeline/models/IndoBERTweet_seed42/model.safetensors
+gen-ai/intent_pipeline/intent_models.zip

@@ -1,0 +1,101 @@
+id,pesan,pesan_norm,label,source
+1,"tadi dikasih saos yg salah, minta mentai dikasih barbeque",tadi dikasih saos yang salah minta mentai dikasih barbeque,ulasan,llm
+2,bantu kerjain tugas struktur data dong,bantu kerjain tugas struktur data dong,lainnya,llm
+3,buka jam berapa senin,buka jam berapa senin,tanya_toko,llm
+4,mie bangjades 2 ya bang,mie bangjades bangjades ya bang,pesan,llm
+5,reservasi mejanya lewat wa aja kah,reservasi mejanya lewat wa aja kah,pesan,llm
+6,"pokpok bisa dibungkus ga, mau dibawa ke kos",pokpok bisa dibungkus ga mau dibawa ke kos,tanya_menu,llm
+7,ayamnya pake dada atau paha,ayamnya pakai dada atau paha,tanya_menu,llm
+8,"saran aja bang, tambahin menu minuman dingin",saran aja bang tambahin menu minuman dingin,ulasan,llm
+9,saya pesan satu mix platter,saya pesan satu mix platter,pesan,llm
+10,cuaca di samarinda lagi hujan terus ya,cuaca di samarinda lagi hujan terus ya,lainnya,llm
+11,"jumat bukanya jam berapa, mau sekalian abis jumatan",jumat bukanya jam berapa mau sekalian abis jumatan,tanya_toko,llm
+12,harga katsu 15 itu udah sama nasi?,harga katsu 15 itu udah sama nasi?,tanya_menu,llm
+13,mau pesan tapi bingung caranya,mau pesan tapi bingung caranya,pesan,llm
+14,aku mau nasi goreng sosis 1 sama telur dadar,aku mau nasi goreng sosis 1 sama telur dadar,pesan,llm
+15,bisa ga dibooking satu ruangan buat ulang tahun,bisa ga dibooking satu ruangan buat ulang tahun,pesan,llm
+16,"enakan saos apa sih buat pokpok, bingung",enakan saos apa sih buat pokpok bingung,tanya_menu,llm
+17,tolong share loc nya,tolong share lokasi nya,tanya_toko,llm
+18,"ada colokan buat ngecas laptop ga, mau ngerjain skripsi",ada colokan buat ngecas laptop ga mau ngerjain skripsi,tanya_toko,llm
+19,kok lama banget sih pesanan ga dtg2,kok lama banget sih pesanan ga datang datang,ulasan,llm
+20,porsinya makin dikit ya sekarang,porsinya makin sedikit ya sekarang,ulasan,llm
+21,wifi nya kenceng ga,wifi nya kenceng ga,tanya_toko,llm
+22,ada kursi roda akses ga,ada kursi roda akses ga,tanya_toko,llm
+23,ada kos kosan kosong deket sini,ada kos kosan kosong dekat sini,lainnya,llm
+24,bang jun lagi di mana sekarang,bangjun lagi di mana sekarang,lainnya,llm
+25,pokpoknya keras bgt kyk kelamaan digoreng,pokpoknya keras banget kyk kelamaan digoreng,ulasan,llm
+26,gmn kesananya kalo dari jl pramuka,gimana kesananya kalau dari jl pramuka,tanya_toko,llm
+27,minggu bukanya sampe tengah malam kah,minggu bukanya sampe tengah malam kah,tanya_toko,llm
+28,"kenapa sih selalu habis nasinya tiap malam, kecewa",kenapa sih selalu habis nasinya tiap malam kecewa,ulasan,llm
+29,"katsu keju 1, pokpok mentai 1 yaa",katsu keju 1 pokpok mentai 1 ya,pesan,llm
+30,min kedainya buka ga skrg? udh jam 9 mlm,min kedainya buka ga sekarang? udah jam 9 mlm,tanya_toko,llm
+31,bang saya booking meja jam 7 malam buat 6 orang,bang saya reservasi meja jam 7 malam buat 6 orang,pesan,llm
+32,hari rabu buka lebih pagi kan?,hari rabu buka lebih pagi kan?,tanya_toko,llm
+33,bang bisa minta katsunya potong kecil2 ga,bang bisa minta katsunya potong kecil kecil ga,tanya_menu,llm
+34,"buka cabang di kampus lain dong, pasti laku",buka cabang di kampus lain dong pasti laku,ulasan,llm
+35,alamatnya yg di belatuk 3 itu kan? masuknya dari mana,alamatnya yang di belatuk 3 itu kan? masuknya dari mana,tanya_toko,llm
+36,mau kerja sama endorse instagram,mau kerja sama endorse instagram,lainnya,llm
+37,ada promo gofood ga,ada promo grabfood ga,lainnya,llm
+38,"dimana sih lokasinya, di maps ga ketemu",di mana sih lokasinya di maps ga ketemu,tanya_toko,llm
+39,ordernya lewat mana kalo ga di tempat,ordernya lewat mana kalau ga di tempat,pesan,llm
+40,tolong dong yg masak jangan sambil main hp,tolong dong yang masak jangan sambil main hp,ulasan,llm
+41,tolong dibungkus pokpok 3 porsi atas nama rizky,tolong dibungkus pokpok 3 porsi atas nama rizky,pesan,llm
+42,"ada tempat parkir motor ga, bawa motor soalnya",ada tempat parkir motor ga bawa motor soalnya,tanya_toko,llm
+43,es teh ada ga,es teh ada ga,tanya_menu,llm
+44,pre order buat besok siang bisa ga,pre order buat besok siang bisa ga,pesan,llm
+45,nasi goreng telur nya telur apa,nasi goreng telur nya telur apa,tanya_menu,llm
+46,"pelayanannya bagus, abangnya ramah",pelayanannya bagus abangnya ramah,ulasan,llm
+47,"oke siap, nanti saya kabarin",oke siap nanti saya kabarin,lainnya,llm
+48,kk pokpok sma katsu lbh bnyk yg mn porsinya,kak pokpok sma katsu lebih banyak yang mn porsinya,tanya_menu,llm
+49,makasih bang,makasih bang,lainnya,llm
+50,ayamnya kurang matang kayaknya tadi,ayamnya kurang matang kayaknya tadi,ulasan,llm
+51,kedai bangjun yg deket kampus bukan sih,kedai bangjun yang dekat kampus bukan sih,tanya_toko,llm
+52,kamu ini bot atau orang,kamu ini bot atau orang,lainnya,llm
+53,gimana cara pesan lewat qr,gimana cara pesan lewat qr,pesan,llm
+54,"bisa utang dulu ga bang, tanggal tua",bisa utang dulu ga bang tanggal tua,lainnya,llm
+55,tau tempat fotokopi dekat sini ga,tau tempat fotokopi dekat sini ga,lainnya,llm
+56,enak sih tapi kemahalan buat mahasiswa,enak sih tapi kemahalan buat mahasiswa,ulasan,llm
+57,"mau jemput pesanan 15 menit lagi, katsu mentai 1",mau jemput pesanan 15 menit lagi katsu mentai 1,pesan,llm
+58,saos mentai nya manis ga? takut eneg,saos mentai nya manis ga? takut eneg,tanya_menu,llm
+59,ada kartu member ga,ada kartu member ga,lainnya,llm
+60,pesanan grabfood saya kok belum nyampe,pesanan grabfood saya kok belum nyampe,lainnya,llm
+61,bisa campur saos keju sama mentai ga di katsu,bisa campur saos keju sama mentai ga di katsu,tanya_menu,llm
+62,mix platter itu isinya apa aja kah,mix platter itu isinya apa aja kah,tanya_menu,llm
+63,ada musholla deket situ ga,ada musholla dekat situ ga,tanya_toko,llm
+64,ada yg 10 ribuan ga,ada yang 10 ribuan ga,tanya_menu,llm
+65,"kritik dikit ya, mejanya lengket",kritik sedikit ya mejanya lengket,ulasan,llm
+66,sambal matahnya kurang pedes menurutku,sambal matahnya kurang pedes menurutku,ulasan,llm
+67,oke thx,oke makasih,lainnya,llm
+68,"makasih bang, kenyang banget kemarin",makasih bang kenyang banget kemarin,ulasan,llm
+69,kamis tutup jam brp,kamis tutup jam berapa,tanya_toko,llm
+70,harganya naik kah? kok bayarnya jadi lebih mahal,harganya naik kah? kok bayarnya jadi lebih mahal,ulasan,llm
+71,mau pesan katsu 2 sama es teh 2 bisa,mau pesan katsu katsu sama es teh teh bisa,pesan,llm
+72,bisa ga nasi goreng kampungnya ga pake telur,bisa ga nasi goreng kampungnya ga pakai telur,tanya_menu,llm
+73,"katsunya enak tp nasinya kebanyakan, kurangin dikit lah",katsunya enak tapi nasinya kebanyakan kurangin sedikit lah,ulasan,llm
+74,nasi goreng belacan baunya nyengat ga kah,nasi goreng belacan baunya nyengat ga kah,tanya_menu,llm
+75,"katsunya enak banget kemarin, bisa takeaway ga?",katsunya enak banget kemarin bisa takeaway ga?,tanya_menu,llm
+76,"mantap bang, bakal balik lagi",mantap bang bakal balik lagi,ulasan,llm
+77,"pesan dulu ya bang, 4 katsu",pesan dulu ya bang 4 katsu,pesan,llm
+78,kentang goreng nya porsi gede ga,kentang goreng nya porsi gede ga,tanya_menu,llm
+79,"kmrn pesen nasgor gila rasanya aneh, ga enak bgt",kmrn pesan nasi goreng gila rasanya aneh ga enak banget,ulasan,llm
+80,"yg ga pedes ada ga bang, adekku ga bisa pedes",yang ga pedes ada ga bang adekku ga bisa pedes,tanya_menu,llm
+81,"nomor owner nya berapa, mau pesan banyak",nomor owner nya berapa mau pesan banyak,pesan,llm
+82,"tempatnya panas, tolong tambah kipas",tempatnya panas tolong tambah kipas,ulasan,llm
+83,nasgor gila tuh gila nya di apanya wkwk,nasi goreng gila tuh gila nya di apanya wkwk,tanya_menu,llm
+84,buka lowongan part time ga,buka lowongan part time ga,lainnya,llm
+85,bisa pesan 40 porsi nasi goreng buat acara himpunan,bisa pesan 40 porsi nasi goreng buat acara himpunan,pesan,llm
+86,mie bangjades isinya apa ya penasaran,mie bangjades isinya apa ya penasaran,tanya_menu,llm
+87,tempatnya indoor atau outdoor,tempatnya indoor atau outdoor,tanya_toko,llm
+88,ada diskon mahasiswa ga bang,ada diskon mahasiswa ga bang,lainnya,llm
+89,pesen nasgor gila 1 ga pedas ya,pesan nasi goreng gila 1 ga pedas ya,pesan,llm
+90,cara masak katsu yg renyah gimana,cara masak katsu yang renyah gimana,lainnya,llm
+91,bang buka pas hari raya ga,bang buka pas hari raya ga,tanya_toko,llm
+92,"saya wartawan kampus, bisa wawancara owner",saya wartawan kampus bisa wawancara owner,lainnya,llm
+93,bisa pesan buat 30 orang jam 12 hari sabtu,bisa pesan buat 30 orang jam 12 hari sabtu,pesan,llm
+94,deket unmul ga bang kedainya,dekat unmul ga bang kedainya,tanya_toko,llm
+95,mau borong kentang goreng 20 porsi,mau borong kentang goreng 20 porsi,pesan,llm
+96,worth it banget buat harga segitu,worth it banget buat harga segitu,ulasan,llm
+97,siapa yang menang semalam,siapa yang menang semalam,lainnya,llm
+98,bisa nongkrong lama ga disana,bisa nongkrong lama ga disana,tanya_toko,llm
+99,gojuchang tuh rasa apa sih?,gojuchang tuh rasa apa sih?,tanya_menu,llm
+100,harga katsu di grabfood kok lebih mahal,harga katsu di grabfood kok lebih mahal,lainnya,llm

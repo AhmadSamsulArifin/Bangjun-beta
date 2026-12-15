@@ -1,0 +1,9 @@
+id,kategori,pertanyaan,jawaban,status
+F01,pemesanan,"Bagaimana cara memesan?","Silakan pesan lewat halaman pemesanan: {link_halaman_pemesanan}",draft
+F02,reservasi,"Bisa reservasi meja atau pesan dalam jumlah banyak?","Untuk reservasi atau pesanan dalam jumlah banyak, silakan hubungi pemilik di WhatsApp 082344654743.",draft
+F03,pembayaran,"Pembayaran bisa pakai apa?","Tunai atau QRIS.",draft
+F04,saran,"Mau kasih saran atau kritik","Terima kasih masukannya. Saran dan kritik bisa disampaikan ke pemilik lewat WhatsApp 082344654743.",draft
+F05,takeaway,"Bisa dibungkus (takeaway)?","PLACEHOLDER: belum dikonfirmasi owner",placeholder
+F06,kustomisasi,"Bisa request tidak pedas atau tanpa bahan tertentu?","PLACEHOLDER: belum dikonfirmasi owner",placeholder
+F07,minuman,"Ada minuman apa saja?","PLACEHOLDER: daftar minuman belum ada (menu yang difoto hanya menu makan)",placeholder
+F08,delivery,"Bisa diantar?","PLACEHOLDER: kedai terdaftar di GrabFood, kebijakan antar belum dikonfirmasi",placeholder
