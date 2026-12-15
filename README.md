@@ -413,26 +413,26 @@ Dua anggota Data Science bekerja pada analisis data, persiapan dataset, pemodela
 
 #### Tugas dan Checklist
 
-- [ ] Mengidentifikasi akar masalah operasional Kedai Bangjun dan menjelaskan peran data dalam solusi.
-- [ ] Merumuskan minimal tiga pertanyaan bisnis yang dapat dijawab dengan analisis data.
-- [ ] Menyepakati kebutuhan dan format data bersama FS dan AI Engineer.
-- [ ] Melakukan proses data gathering, assessing, dan cleaning untuk data yang tersedia.
-- [ ] Menyiapkan dataset sintetis berlabel jika data transaksi primer belum mencukupi.
-- [ ] Menjelaskan bahwa dataset sintetis bukan histori transaksi aktual.
-- [ ] Menyusun data dictionary.
-- [ ] Melakukan transformasi/feature engineering sesuai kebutuhan model.
-- [ ] Menyiapkan pembaruan dataset melalui unggahan file atau sumber data yang disepakati.
-- [ ] Mengembangkan dashboard interaktif Streamlit sebagai Side Quest.
-- [ ] Menampilkan indikator bisnis dan filter yang relevan.
-- [ ] Mengintegrasikan dashboard/hasil analisis dengan aplikasi Full-Stack sesuai kesepakatan API.
+- [x] Mengidentifikasi akar masalah operasional Kedai Bangjun dan menjelaskan peran data dalam solusi.
+- [x] Merumuskan minimal tiga pertanyaan bisnis yang dapat dijawab dengan analisis data.
+- [x] Menyepakati kebutuhan dan format data bersama FS dan AI Engineer.
+- [x] Melakukan proses data gathering, assessing, dan cleaning untuk data yang tersedia.
+- [x] Menyiapkan dataset sintetis berlabel jika data transaksi primer belum mencukupi.
+- [x] Menjelaskan bahwa dataset sintetis bukan histori transaksi aktual.
+- [x] Menyusun data dictionary.
+- [x] Melakukan transformasi/feature engineering sesuai kebutuhan model.
+- [x] Menyiapkan pembaruan dataset melalui unggahan file atau sumber data yang disepakati.
+- [x] Mengembangkan dashboard interaktif Streamlit sebagai Side Quest.
+- [x] Menampilkan indikator bisnis dan filter yang relevan.
+- [x] Mengintegrasikan dashboard/hasil analisis dengan aplikasi Full-Stack sesuai kesepakatan API.
 
 **Deliverables DS1:**
-- Dokumen pertanyaan bisnis.
-- Notebook/data wrangling.
-- Dataset bersih dan berlabel.
-- Data dictionary.
-- Dashboard Streamlit.
-- Insight dan dokumentasi pembaruan data.
+- Dokumen pertanyaan bisnis (`data-science/README.md`).
+- Skrip/notebook data wrangling (`data-science/notebooks/01_data_wrangling.py`).
+- Dataset bersih dan berlabel (`data-science/data/synthetic_daily_sales.csv`).
+- Data dictionary (`data-science/DATA_DICTIONARY.md`).
+- Dashboard Streamlit (`data-science/app_streamlit.py` — *deployed* di Streamlit Community Cloud).
+- Insight dan dokumentasi pembaruan data (`data-science/BUSINESS_INSIGHTS.md`).
 
 ### DS2 — Forecasting Model, Evaluasi, dan Rekomendasi
 
@@ -440,27 +440,46 @@ Dua anggota Data Science bekerja pada analisis data, persiapan dataset, pemodela
 
 #### Tugas dan Checklist
 
-- [ ] Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis.
-- [ ] Mendokumentasikan proses eksperimen dan hasil analisis.
-- [ ] Menentukan pendekatan forecasting yang sesuai untuk kebutuhan beras dan ayam.
-- [ ] Mengembangkan minimal dua model/konfigurasi forecasting.
-- [ ] Melakukan feature engineering dan mengevaluasi pengaruhnya terhadap performa.
-- [ ] Menyiapkan train/test split yang sesuai untuk data deret waktu dan mencegah data leakage.
-- [ ] Menguji model pada data yang tidak digunakan untuk training.
-- [ ] Memilih metrik evaluasi yang sesuai dan melaporkan hasilnya.
-- [ ] Membandingkan model dan menjelaskan keterbatasannya.
-- [ ] Menyajikan insight dan rekomendasi operasional yang mudah dipahami owner.
-- [ ] Mengekspor hasil prediksi dalam format terstruktur (mis. JSON/format yang disepakati).
-- [ ] Mengintegrasikan hasil prediksi melalui REST API bersama FS1.
+- [x] Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis.
+- [x] Mendokumentasikan proses eksperimen dan hasil analisis.
+- [x] Menentukan pendekatan forecasting yang sesuai untuk kebutuhan beras dan ayam.
+- [x] Mengembangkan minimal dua model/konfigurasi forecasting.
+- [x] Melakukan feature engineering dan mengevaluasi pengaruhnya terhadap performa.
+- [x] Menyiapkan train/test split yang sesuai untuk data deret waktu dan mencegah data leakage.
+- [x] Menguji model pada data yang tidak digunakan untuk training.
+- [x] Memilih metrik evaluasi yang sesuai dan melaporkan hasilnya.
+- [x] Membandingkan model dan menjelaskan keterbatasannya.
+- [x] Menyajikan insight dan rekomendasi operasional yang mudah dipahami owner.
+- [x] Mengekspor hasil prediksi dalam format terstruktur (mis. JSON/format yang disepakati).
+- [x] Mengintegrasikan hasil prediksi melalui REST API bersama FS1.
 
 **Deliverables DS2:**
-- Notebook pemodelan forecasting.
-- Minimal dua hasil eksperimen/model atau konfigurasi.
-- Tabel perbandingan performa.
-- Hasil evaluasi pada data uji.
-- Insight dan rekomendasi.
-- Output prediksi terstruktur.
-- Dokumentasi cara menggunakan model/API.
+- Skrip/notebook pemodelan forecasting (`data-science/notebooks/02_feature_engineering_and_modeling.py`).
+- Minimal dua hasil eksperimen/model atau konfigurasi (*Ridge Regression* vs *Random Forest Regressor*).
+- Tabel perbandingan performa (MAE & RMSE pada `data-science/README.md`).
+- Hasil evaluasi pada data uji kronologis (*chronological test split*).
+- Insight dan rekomendasi (`data-science/BUSINESS_INSIGHTS.md` & `data-science/UAT_FEEDBACK_MITRA.md`).
+- Output prediksi terstruktur (`GET /forecast` JSON sesuai kontrak).
+- Dokumentasi cara menggunakan model/API (`data-science/api.py` & `data-science/README.md`).
+
+### Hasil Perbandingan Model & Evaluasi Forecasting
+
+Eksperimen pemodelan *time series forecasting* didokumentasikan pada `data-science/notebooks/` (`01_data_wrangling.py` dan `02_feature_engineering_and_modeling.py`).
+
+- **Dataset & Split:** Dataset sintetis berlabel (`is_synthetic = True`) sebanyak 183 hari (1 Juni – 30 November 2026) yang disimulasikan berdasarkan estimasi operasional mitra (beras 20–25 kg/hari, ayam ~20 kg/hari). Setelah rekayasa fitur historis (`lag_1`, `lag_7`, dan `rolling_mean_7` dengan `shift(1)` untuk mencegah *data leakage*), data dibagi secara kronologis (*chronological split* 80:20): **140 hari data latih** dan **36 hari data uji**.
+
+#### Perbandingan Model (MAE & RMSE pada Data Uji)
+
+| Komoditas | Model / Konfigurasi | MAE (kg) | RMSE (kg) | Status Pemilihan |
+| :--- | :--- | :---: | :---: | :--- |
+| **Beras** | **Ridge Regression (`alpha=1.0`)** | **2.02** | **2.39** | **Terpilih (Best Model)** |
+| **Beras** | Random Forest Regressor (`n_estimators=100, max_depth=5`) | 2.10 | 2.48 | Pembanding |
+| **Ayam** | **Ridge Regression (`alpha=1.0`)** | **1.45** | **1.75** | **Terpilih (Best Model)** |
+| **Ayam** | Random Forest Regressor (`n_estimators=100, max_depth=5`) | 1.54 | 1.85 | Pembanding |
+
+#### Alasan Pemilihan & Keterbatasan
+- **Alasan Pemilihan:** *Ridge Regression* menghasilkan galat prediksi (*error*) paling rendah pada kedua komoditas (rata-rata selisih ~2,02 kg untuk beras dan ~1,45 kg untuk ayam) serta ringan dan cepat saat dijalankan melalui REST API (`GET /forecast`). Model terbaik disimpan pada `data-science/models/model_beras.joblib` dan `data-science/models/model_ayam.joblib`.
+- **Keterbatasan:** (1) Pelatihan dan evaluasi saat ini menggunakan dataset simulasi berlabel karena kedai belum memiliki arsip transaksi digital historis; (2) apabila data transaksi baru pada database masih kurang dari 7 hari saat demo/UAT, endpoint API menerapkan mekanisme *fallback* ke rata-rata operasional harian (23 kg beras dan 20 kg ayam) dan perlu dikalibrasi ulang secara berkala setelah data transaksi riil terkumpul.
 
 ### Catatan Data untuk Data Science
 
@@ -491,7 +510,6 @@ Dua anggota Data Science bekerja pada analisis data, persiapan dataset, pemodela
 }
 ```
 
----
 
 ## 6. Kontrak Integrasi Antarlearning Path
 
