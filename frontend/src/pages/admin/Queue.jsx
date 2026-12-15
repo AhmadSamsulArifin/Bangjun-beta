@@ -53,6 +53,12 @@ export default function Queue({ onExpired }) {
   const [confirmPay, setConfirmPay] = useState(null); // { order, method }
   const [notice, setNotice] = useState('');
   const [showCompleted, setShowCompleted] = useState(false);
+  useEffect(() => {
+  if (!notice) return;
+
+  const timer = setTimeout(() => setNotice(''), 5000);
+  return () => clearTimeout(timer);
+}, [notice]);
 
   async function verifyPayment(o, method) {
     setVerifying(o.id);
@@ -124,7 +130,6 @@ export default function Queue({ onExpired }) {
       </div>
 
       {err && <Msg type="bad">{err}</Msg>}
-      {notice && <Msg type="ok">{notice}</Msg>}
 
       {loading ? (
         <p className="text-sm text-muted mt-4">Memuat antrean pesanan…</p>
@@ -249,14 +254,23 @@ export default function Queue({ onExpired }) {
       )}
 
       {/* Riwayat pesanan selesai hari ini */}
-      <div className="mt-6">
-        <button
-          type="button"
-          onClick={() => setShowCompleted((v) => !v)}
-          className="text-sm font-bold text-accent underline"
-        >
-          {showCompleted ? 'Sembunyikan' : 'Lihat'} pesanan selesai hari ini ({completed.length})
-        </button>
+      {/* Riwayat pesanan selesai hari ini */}
+<div className="mt-6">
+  <div className="flex flex-wrap items-center justify-between gap-3">
+    <button
+      type="button"
+      onClick={() => setShowCompleted((v) => !v)}
+      className="text-sm font-bold text-accent underline"
+    >
+      {showCompleted ? 'Sembunyikan' : 'Lihat'} pesanan selesai hari ini ({completed.length})
+    </button>
+
+    {notice && (
+      <p className="text-sm text-green-500 text-right">
+        {notice}
+      </p>
+    )}
+  </div>
         {showCompleted && (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 mt-3">
             {completed.length === 0 ? (

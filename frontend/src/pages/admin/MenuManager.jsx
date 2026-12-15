@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { api } from '../../api.js';
 import { useApp } from '../../AppContext.jsx';
 import { Button, MenuState, Msg, Tag, card, inputCls } from '../../components/ui.jsx';
@@ -27,6 +27,16 @@ export default function MenuManager({ onExpired }) {
   const [err, setErr] = useState('');
   const [notice, setNotice] = useState('');
   const [togglingId, setTogglingId] = useState(null);
+
+  useEffect(() => {
+  if (!notice) return;
+
+  const timer = setTimeout(() => {
+    setNotice('');
+  }, 5000);
+
+  return () => clearTimeout(timer);
+}, [notice]);
 
   const [activeCat, setActiveCat] = useState('Semua');
   const [search, setSearch] = useState('');
@@ -153,7 +163,6 @@ export default function MenuManager({ onExpired }) {
       </div>
 
       {err && <Msg type="bad">{err}</Msg>}
-      {notice && <Msg type="ok">{notice}</Msg>}
 
       {menu && (
         <div className="flex flex-wrap items-center gap-2 my-4">
@@ -185,9 +194,19 @@ export default function MenuManager({ onExpired }) {
         if (sections.length === 0) {
           return <div className={`${card} p-5 text-sm text-muted`}>Tidak ada menu yang sesuai filter.</div>;
         }
-        return sections.map(({ c, items }) => (
+        return sections.map(({ c, items }, sectionIndex) => (
           <div key={c} className="mb-5">
-            <h2 className="font-display font-bold text-lg mb-2">{c} <span className="text-sm font-normal text-muted">({items.length})</span></h2>
+            <div className="relative flex items-center justify-between mb-2 min-h-8">
+  <h2 className="font-display font-bold text-lg">
+    {c} <span className="text-sm font-normal text-muted">({items.length})</span>
+  </h2>
+
+  {sectionIndex === 0 && notice && (
+  <div className="absolute right-0 top-1 z-10 max-w-[65%] text-right text-xs font-medium text-green-400">
+    {notice}
+  </div>
+)}
+</div>
             {items.map((m) => (
               <div key={m.id} className={`${card} flex flex-wrap items-center gap-3 px-3.5 py-3 mb-2`}>
                 <div className="flex-1 min-w-[180px]">
