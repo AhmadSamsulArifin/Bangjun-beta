@@ -361,6 +361,46 @@ Strategi kerja Full-Stack: **FS1 memegang pengembangan inti dan integrasi utama*
 
 **Di luar cakupan utama:** chatbot yang berjalan langsung di WhatsApp/Telegram, hosting LLM open-source lokal, dan model analisis sentimen ulasan pelanggan.
 
+### Hasil Perbandingan Model & Evaluasi Intent Classification
+
+Eksperimen klasifikasi intent didokumentasikan pada `gen-ai/intent_pipeline/` (`02_baseline_tfidf.ipynb`, `03_finetune_indobert.ipynb`, dan `04_calibration_and_threshold.ipynb`).
+
+- **Dataset & Split:** Dataset sintetis berlabel (bukan log percakapan pelanggan asli) dengan 5 kelas intent (`tanya_menu`, `tanya_toko`, `ulasan`, `pesan`, `lainnya`). Setelah pembersihan dan deduplikasi: `train` = 3.721, `val` = 789, `test` = 1.166 (frame kalimat berbeda dari train), dan `test_hard` = 100 (multi-intent, singkatan, typo, dan *hard negative*).
+
+#### Perbandingan Model (Macro F1 & Recall Kelas Kritis)
+
+| Model | Pendekatan / Konfigurasi | Val Macro F1 | Test Macro F1 (n=1.166) | Test Hard Macro F1 (n=100) | Recall `ulasan` (test / hard) | Recall `pesan` (test / hard) |
+|---|---|---|---|---|---|---|
+| Logistic Regression | TF-IDF word+char (`C=0.1`) | 1.0000 | 0.7869 | 0.7909 | 0.724 / 0.700 | 0.803 / 0.800 |
+| LinearSVC | TF-IDF word+char (`C=0.1`) | 1.0000 | 0.8202 | 0.8222 | 0.770 / 0.800 | 0.838 / 0.850 |
+| IndoBERT | `indobenchmark/indobert-base-p1` (seed 42, 4 epoch) | 0.9960 | 0.9236 | 0.8680 | 0.946 / 0.950 | 0.906 / 0.900 |
+| **IndoBERTweet (Terpilih)** | `indolem/indobertweet-base-uncased` (seed 42, 4 epoch, `max_len=48`) | **1.0000** | **0.9408** | **0.9270** | **0.941 / 1.000** | **0.957 / 1.000** |
+
+#### Evaluasi Per Kelas — Model Terpilih (`IndoBERTweet`)
+
+| Kelas Intent | `test` Precision | `test` Recall | `test` F1 (n=1.166) | `test_hard` Precision | `test_hard` Recall | `test_hard` F1 (n=100) |
+|---|---|---|---|---|---|---|
+| `tanya_menu` | 0.941 | 0.957 | 0.949 | 0.950 | 0.950 | 0.950 |
+| `tanya_toko` | 0.905 | 0.940 | 0.922 | 0.833 | 1.000 | 0.909 |
+| `ulasan` | 0.934 | 0.941 | 0.938 | 0.909 | 1.000 | 0.952 |
+| `pesan` | 0.991 | 0.957 | 0.974 | 1.000 | 1.000 | 1.000 |
+| `lainnya` | 0.935 | 0.906 | 0.921 | 1.000 | 0.700 | 0.824 |
+| **Macro Avg** | **0.941** | **0.941** | **0.941** | **0.938** | **0.930** | **0.927** |
+
+#### Kalibrasi Probabilitas & Ambang Confidence
+
+- **Temperature Scaling:** Dikalibrasi pada split terstratifikasi 20% `test` (`n=233`) menghasilkan `T = 1.3474` (`gen-ai/intent_pipeline/models/calibration.json`).
+  - Holdout `test_eval` (80% `test`, `n=933`): NLL `0.2138 → 0.1912`, ECE `0.0375 → 0.0177`, Brier `0.0983 → 0.0930`.
+  - `test_hard` (`n=100`): NLL `0.3526 → 0.3019`, ECE `0.0472 → 0.0265`, Brier `0.1233 → 0.1223`.
+- **Confidence Threshold (`0.80`):** Prediksi dengan confidence `< 0.80` diarahkan ke intent fallback `klarifikasi`.
+  - Pada `test_eval`: coverage `93.14%` (869/933), akurasi prediksi diterima `96.78%`, menangkap `26/54` kesalahan prediksi.
+  - Pada `test_hard`: coverage `93.00%` (93/100), akurasi prediksi diterima `95.70%`, menangkap `3/7` kesalahan prediksi.
+
+#### Alasan Pemilihan & Keterbatasan
+
+- **Alasan Pemilihan:** `IndoBERTweet` unggul konsisten di `test` (Macro F1 `0.9408`) dan terutama `test_hard` (`0.9270`, unggul +5,9 poin dari `IndoBERT` dan +10,5 poin dari `LinearSVC`) karena pretraining pada teks media sosial Indonesia lebih tangguh terhadap bahasa kasual, singkatan, dan typo. Recall kelas kritis (`ulasan` dan `pesan`) mencapai `1.000` pada `test_hard`.
+- **Keterbatasan:** (1) Pelatihan dan evaluasi masih menggunakan dataset sintetis sehingga perlu validasi ulang saat data percakapan pelanggan nyata tersedia; (2) pada `test_hard`, recall kelas `lainnya` masih `0.700` (6 dari 7 kesalahan adalah pesan *hard negative* yang terklasifikasi ke intent domain); (3) eksperimen transformer baru dijalankan pada 1 seed (`seed=42`) dan ukuran bobot model (~422 MB) lebih berat dibanding baseline TF-IDF.
+
 ---
 
 ## 5.3 Data Science
@@ -373,26 +413,26 @@ Dua anggota Data Science bekerja pada analisis data, persiapan dataset, pemodela
 
 #### Tugas dan Checklist
 
-- [ ] Mengidentifikasi akar masalah operasional Kedai Bangjun dan menjelaskan peran data dalam solusi.
-- [ ] Merumuskan minimal tiga pertanyaan bisnis yang dapat dijawab dengan analisis data.
-- [ ] Menyepakati kebutuhan dan format data bersama FS dan AI Engineer.
-- [ ] Melakukan proses data gathering, assessing, dan cleaning untuk data yang tersedia.
-- [ ] Menyiapkan dataset sintetis berlabel jika data transaksi primer belum mencukupi.
-- [ ] Menjelaskan bahwa dataset sintetis bukan histori transaksi aktual.
-- [ ] Menyusun data dictionary.
-- [ ] Melakukan transformasi/feature engineering sesuai kebutuhan model.
-- [ ] Menyiapkan pembaruan dataset melalui unggahan file atau sumber data yang disepakati.
-- [ ] Mengembangkan dashboard interaktif Streamlit sebagai Side Quest.
-- [ ] Menampilkan indikator bisnis dan filter yang relevan.
-- [ ] Mengintegrasikan dashboard/hasil analisis dengan aplikasi Full-Stack sesuai kesepakatan API.
+- [x] Mengidentifikasi akar masalah operasional Kedai Bangjun dan menjelaskan peran data dalam solusi.
+- [x] Merumuskan minimal tiga pertanyaan bisnis yang dapat dijawab dengan analisis data.
+- [x] Menyepakati kebutuhan dan format data bersama FS dan AI Engineer.
+- [x] Melakukan proses data gathering, assessing, dan cleaning untuk data yang tersedia.
+- [x] Menyiapkan dataset sintetis berlabel jika data transaksi primer belum mencukupi.
+- [x] Menjelaskan bahwa dataset sintetis bukan histori transaksi aktual.
+- [x] Menyusun data dictionary.
+- [x] Melakukan transformasi/feature engineering sesuai kebutuhan model.
+- [x] Menyiapkan pembaruan dataset melalui unggahan file atau sumber data yang disepakati.
+- [x] Mengembangkan dashboard interaktif Streamlit sebagai Side Quest.
+- [x] Menampilkan indikator bisnis dan filter yang relevan.
+- [x] Mengintegrasikan dashboard/hasil analisis dengan aplikasi Full-Stack sesuai kesepakatan API.
 
 **Deliverables DS1:**
-- Dokumen pertanyaan bisnis.
-- Notebook/data wrangling.
-- Dataset bersih dan berlabel.
-- Data dictionary.
-- Dashboard Streamlit.
-- Insight dan dokumentasi pembaruan data.
+- Dokumen pertanyaan bisnis (`data-science/README.md`).
+- Skrip/notebook data wrangling (`data-science/notebooks/01_data_wrangling.py`).
+- Dataset bersih dan berlabel (`data-science/data/synthetic_daily_sales.csv`).
+- Data dictionary (`data-science/DATA_DICTIONARY.md`).
+- Dashboard Streamlit (`data-science/app_streamlit.py` — *deployed* di Streamlit Community Cloud).
+- Insight dan dokumentasi pembaruan data (`data-science/BUSINESS_INSIGHTS.md`).
 
 ### DS2 — Forecasting Model, Evaluasi, dan Rekomendasi
 
@@ -400,27 +440,46 @@ Dua anggota Data Science bekerja pada analisis data, persiapan dataset, pemodela
 
 #### Tugas dan Checklist
 
-- [ ] Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis.
-- [ ] Mendokumentasikan proses eksperimen dan hasil analisis.
-- [ ] Menentukan pendekatan forecasting yang sesuai untuk kebutuhan beras dan ayam.
-- [ ] Mengembangkan minimal dua model/konfigurasi forecasting.
-- [ ] Melakukan feature engineering dan mengevaluasi pengaruhnya terhadap performa.
-- [ ] Menyiapkan train/test split yang sesuai untuk data deret waktu dan mencegah data leakage.
-- [ ] Menguji model pada data yang tidak digunakan untuk training.
-- [ ] Memilih metrik evaluasi yang sesuai dan melaporkan hasilnya.
-- [ ] Membandingkan model dan menjelaskan keterbatasannya.
-- [ ] Menyajikan insight dan rekomendasi operasional yang mudah dipahami owner.
-- [ ] Mengekspor hasil prediksi dalam format terstruktur (mis. JSON/format yang disepakati).
-- [ ] Mengintegrasikan hasil prediksi melalui REST API bersama FS1.
+- [x] Mengolah dan menganalisis data untuk menjawab pertanyaan bisnis.
+- [x] Mendokumentasikan proses eksperimen dan hasil analisis.
+- [x] Menentukan pendekatan forecasting yang sesuai untuk kebutuhan beras dan ayam.
+- [x] Mengembangkan minimal dua model/konfigurasi forecasting.
+- [x] Melakukan feature engineering dan mengevaluasi pengaruhnya terhadap performa.
+- [x] Menyiapkan train/test split yang sesuai untuk data deret waktu dan mencegah data leakage.
+- [x] Menguji model pada data yang tidak digunakan untuk training.
+- [x] Memilih metrik evaluasi yang sesuai dan melaporkan hasilnya.
+- [x] Membandingkan model dan menjelaskan keterbatasannya.
+- [x] Menyajikan insight dan rekomendasi operasional yang mudah dipahami owner.
+- [x] Mengekspor hasil prediksi dalam format terstruktur (mis. JSON/format yang disepakati).
+- [x] Mengintegrasikan hasil prediksi melalui REST API bersama FS1.
 
 **Deliverables DS2:**
-- Notebook pemodelan forecasting.
-- Minimal dua hasil eksperimen/model atau konfigurasi.
-- Tabel perbandingan performa.
-- Hasil evaluasi pada data uji.
-- Insight dan rekomendasi.
-- Output prediksi terstruktur.
-- Dokumentasi cara menggunakan model/API.
+- Skrip/notebook pemodelan forecasting (`data-science/notebooks/02_feature_engineering_and_modeling.py`).
+- Minimal dua hasil eksperimen/model atau konfigurasi (*Ridge Regression* vs *Random Forest Regressor*).
+- Tabel perbandingan performa (MAE & RMSE pada `data-science/README.md`).
+- Hasil evaluasi pada data uji kronologis (*chronological test split*).
+- Insight dan rekomendasi (`data-science/BUSINESS_INSIGHTS.md` & `data-science/UAT_FEEDBACK_MITRA.md`).
+- Output prediksi terstruktur (`GET /forecast` JSON sesuai kontrak).
+- Dokumentasi cara menggunakan model/API (`data-science/api.py` & `data-science/README.md`).
+
+### Hasil Perbandingan Model & Evaluasi Forecasting
+
+Eksperimen pemodelan *time series forecasting* didokumentasikan pada `data-science/notebooks/` (`01_data_wrangling.py` dan `02_feature_engineering_and_modeling.py`).
+
+- **Dataset & Split:** Dataset sintetis berlabel (`is_synthetic = True`) sebanyak 183 hari (1 Juni – 30 November 2026) yang disimulasikan berdasarkan estimasi operasional mitra (beras 20–25 kg/hari, ayam ~20 kg/hari). Setelah rekayasa fitur historis (`lag_1`, `lag_7`, dan `rolling_mean_7` dengan `shift(1)` untuk mencegah *data leakage*), data dibagi secara kronologis (*chronological split* 80:20): **140 hari data latih** dan **36 hari data uji**.
+
+#### Perbandingan Model (MAE & RMSE pada Data Uji)
+
+| Komoditas | Model / Konfigurasi | MAE (kg) | RMSE (kg) | Status Pemilihan |
+| :--- | :--- | :---: | :---: | :--- |
+| **Beras** | **Ridge Regression (`alpha=1.0`)** | **2.02** | **2.39** | **Terpilih (Best Model)** |
+| **Beras** | Random Forest Regressor (`n_estimators=100, max_depth=5`) | 2.10 | 2.48 | Pembanding |
+| **Ayam** | **Ridge Regression (`alpha=1.0`)** | **1.45** | **1.75** | **Terpilih (Best Model)** |
+| **Ayam** | Random Forest Regressor (`n_estimators=100, max_depth=5`) | 1.54 | 1.85 | Pembanding |
+
+#### Alasan Pemilihan & Keterbatasan
+- **Alasan Pemilihan:** *Ridge Regression* menghasilkan galat prediksi (*error*) paling rendah pada kedua komoditas (rata-rata selisih ~2,02 kg untuk beras dan ~1,45 kg untuk ayam) serta ringan dan cepat saat dijalankan melalui REST API (`GET /forecast`). Model terbaik disimpan pada `data-science/models/model_beras.joblib` dan `data-science/models/model_ayam.joblib`.
+- **Keterbatasan:** (1) Pelatihan dan evaluasi saat ini menggunakan dataset simulasi berlabel karena kedai belum memiliki arsip transaksi digital historis; (2) apabila data transaksi baru pada database masih kurang dari 7 hari saat demo/UAT, endpoint API menerapkan mekanisme *fallback* ke rata-rata operasional harian (23 kg beras dan 20 kg ayam) dan perlu dikalibrasi ulang secara berkala setelah data transaksi riil terkumpul.
 
 ### Catatan Data untuk Data Science
 
@@ -451,7 +510,6 @@ Dua anggota Data Science bekerja pada analisis data, persiapan dataset, pemodela
 }
 ```
 
----
 
 ## 6. Kontrak Integrasi Antarlearning Path
 

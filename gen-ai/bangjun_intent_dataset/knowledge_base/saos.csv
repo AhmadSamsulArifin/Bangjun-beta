@@ -1,0 +1,12 @@
+id,nama,deskripsi_rasa,tingkat_pedas,status_deskripsi
+S01,Saos Lada Hitam,"Gurih dengan aroma lada hitam yang hangat.",sedang,draft
+S02,Barbeque,"Manis gurih dengan sentuhan asap.",tidak pedas,draft
+S03,Sambal Matah,"Segar, pedas, beraroma bawang merah dan serai.",pedas,draft
+S04,Keju,"Gurih creamy khas keju.",tidak pedas,draft
+S05,Padang,"Gurih pedas berbumbu rempah ala masakan Padang.",sedang,draft
+S06,Mentai,"Creamy gurih ala saos mentai.",tidak pedas,draft
+S07,Teriyaki,"Manis asin khas teriyaki.",tidak pedas,draft
+S08,Gojuchang,"Pedas manis khas Korea.",sedang sampai pedas,draft
+S09,Salted Egg,"Gurih creamy berasa telur asin.",tidak pedas,draft
+S10,Mayo,"Creamy gurih mayones.",tidak pedas,draft
+S11,Saos Kari,"Gurih berbumbu rempah ala kari.",ringan sampai sedang,"draft (tulisan tangan di menu)"

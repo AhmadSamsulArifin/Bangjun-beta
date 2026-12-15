@@ -1,0 +1,25 @@
+{
+  "model_dir": "IndoBERTweet_seed42",
+  "labels": [
+    "tanya_menu",
+    "tanya_toko",
+    "ulasan",
+    "pesan",
+    "lainnya"
+  ],
+  "max_len": 48,
+  "temperature": 1.3474,
+  "threshold": 0.8,
+  "fallback_intent": "klarifikasi",
+  "calibration_split": "stratified_20pct_test_seed42",
+  "metrics_holdout": {
+    "test_eval_nll_before": 0.2138,
+    "test_eval_nll_after": 0.1912,
+    "test_eval_ece_before": 0.0375,
+    "test_eval_ece_after": 0.0177,
+    "test_hard_nll_before": 0.3526,
+    "test_hard_nll_after": 0.3019,
+    "test_hard_ece_before": 0.0472,
+    "test_hard_ece_after": 0.0265
+  }
+}

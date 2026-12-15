@@ -1,0 +1,24 @@
+id,nama,kategori,harga_rp,deskripsi,status_deskripsi,catatan_verifikasi
+M01,Chicken Katsu + Nasi,makanan utama,15000,"Ayam goreng tepung renyah (katsu) disajikan dengan nasi. Bisa dipilih dengan salah satu varian saos (lihat saos.csv).",draft,"Harga 15k dari label tempelan di menu; cek apakah sudah termasuk nasi dan semua saos"
+M02,Chicken Pokpok + Nasi,makanan utama,15000,"Ayam potong kecil (bite-size) goreng tepung, disajikan dengan nasi dan diselimuti saos pilihan (lihat saos.csv).",draft,"Deskripsi diperkirakan dari foto menu; cek ke owner"
+M03,Nasi Goreng Kampung,nasi goreng,15000,"Nasi goreng bumbu sederhana ala rumahan dengan cita rasa gurih dan sedikit pedas.",draft,"Isian (teri/sayur/dll) belum diketahui"
+M04,Nasi Goreng Sosis,nasi goreng,15000,"Nasi goreng gurih dengan irisan sosis.",draft,
+M05,Nasi Goreng Telur Orak-Arik + Telur,nasi goreng,15000,"Nasi goreng dengan telur orak-arik, ditambah satu telur (mata sapi atau dadar).",draft,"Di menu tertulis 'telur m/d'; diartikan mata sapi/dadar, perlu dikonfirmasi"
+M06,Nasi Goreng Gila,nasi goreng,20000,"Nasi goreng dengan topping lebih banyak dan rasa lebih pedas gurih dibanding nasi goreng biasa.",draft,"Isi topping dan level pedas harus dikonfirmasi owner"
+M07,Nasi Goreng Belacan,nasi goreng,15000,"Nasi goreng berbumbu belacan (terasi) dengan aroma khas dan rasa gurih pedas.",draft,
+M08,Nasi Goreng Katsu,nasi goreng,22000,"Nasi goreng dengan chicken katsu.",draft,
+M09,Nasi Goreng Katsu Telur,nasi goreng,26000,"Nasi goreng dengan chicken katsu dan telur.",draft,"Jenis telur belum diketahui"
+M10,Nasi Goreng Pokpok,nasi goreng,22000,"Nasi goreng dengan chicken pokpok.",draft,
+M11,Nasi Goreng Pokpok Telur,nasi goreng,26000,"Nasi goreng dengan chicken pokpok dan telur.",draft,"Jenis telur belum diketahui"
+M12,Mie Goreng Katsu,mie goreng,20000,"Mie goreng (indomie) dengan chicken katsu.",draft,
+M13,Mie Goreng Pokpok,mie goreng,20000,"Mie goreng (indomie) dengan chicken pokpok.",draft,
+M14,Mie Goreng Telur,mie goreng,12000,"Mie goreng (indomie) dengan telur.",draft,
+M15,Mie Goreng Nyemek,mie goreng,12000,"Mie goreng basah dengan sedikit kuah (nyemek).",draft,"Topping/isian belum diketahui"
+M16,Nugget,camilan,10000,"Nugget ayam goreng.",draft,"Jumlah potong per porsi belum diketahui"
+M17,Mix Platter,makanan utama,25000,"Hidangan campuran beberapa lauk andalan kedai dalam satu piring.",draft,"Tulisan tangan di menu. Isi platter belum diketahui, wajib diisi owner"
+M18,Kentang Goreng,camilan,12000,"Kentang goreng renyah.",draft,"Tulisan tangan di menu"
+M19,Mie Bangjades,mie goreng,15000,"Mie menu spesial Kedai Bangjun.",draft,"Tulisan tangan di menu (ejaan nama perlu dicek). Isi dan rasa belum diketahui, wajib diisi owner"
+M20,Ekstra Nasi,tambahan,5000,"Tambahan satu porsi nasi.",final,
+M21,Telur Mata Sapi,tambahan,5000,"Tambahan telur mata sapi.",final,
+M22,Telur Dadar,tambahan,5000,"Tambahan telur dadar.",final,
+M23,Ekstra Saus,tambahan,3000,"Tambahan saos pilihan.",final,

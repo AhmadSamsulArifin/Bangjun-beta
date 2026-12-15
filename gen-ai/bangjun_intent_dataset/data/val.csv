@@ -1,0 +1,801 @@
+id,pesan,label,source
+1,misi bang mau psn nasi goreng pokpok pake saos salted egg deh,pesan,template
+2,porsi nasgor pokpok banyak ga ya,tanya_menu,template
+3,peesan pokpok satu ya,pesan,template
+4,"min bang, mending harganya diturunin dikit!",ulasan,template
+5,"mau kasih masukan, porsinya sedikit ga sebanding harga!",ulasan,template
+6,"halo kemarin makan di sini, pesanan ga datang datang, recommended deh buat ank kos",ulasan,template
+7,bg kritik dikit: saosnya pelit banget tuh,ulasan,template
+8,kak admin nasi goreng pokpok saos bbq atau barbeque enakan mana tuh,tanya_menu,template
+9,lewat mana kalo dari pasar segiri kah,tanya_toko,template
+10,kak ada minuman apa aja,tanya_menu,template
+11,halo adaa wifi ga?,tanya_toko,template
+12,permisi bisa ganti saos lada hitam kada nih,tanya_menu,template
+13,Reservasi buat rame-rame bisa kah,pesan,template
+14,"halo mau kasih masukan, makasih bang, makanannya enak kah",ulasan,template
+15,29 x 21 beapa,lainnya,template
+16,hheeee tuh,lainnya,template
+17,"halo kak tadi udah mampir, makasih ya, nasi goreng katsu pedas nadk",tanya_menu,template
+18,"permisi kemasinan banget, harganya murah buat mahasiswaaa",ulasan,template
+19,reservasi buta rame-rame bisa ae,pesan,template
+20,terjemahin ke bahasa korea dong kak?,lainnya,template
+21,nungu lama banar,ulasan,template
+22,ada cabang lain ga kak,tanya_toko,template
+23,"bang kemarin makan di sini, mie nyemek nya enak banget, tapi tambah pilihan minuman dong!",ulasan,template
+24,cara bikin kue lapis gimana tuh?,lainnya,template
+25,bg mau pesan nasi kotak buat arisan?,pesan,template
+26,bang buka jam berapa kah,tanya_toko,template
+27,"kemarin makan di sini, tambah pilihan minuman dong, enak banget nasi goreng telur orak arik nya",ulasan,template
+28,saran: cepet bgt masaknya,ulasan,template
+29,"kak btw, tutup jam berapa",tanya_toko,template
+30,"misi bang saran buat bang jun, biikin menu menu sayur",ulasan,template
+31,halo bs bungkus chicken katsu ga nih?,tanya_menu,template
+32,bs makan di tempat ga nih,tanya_toko,template
+33,pesanan grabfood saya sampai mana kak,lainnya,template
+34,Tolong bantu kerjain tugas alggoritma??,lainnya,template
+35,"saosnya pelit banget, taapi sebaiknya tambah menu nasi uduk",ulasan,template
+36,ada nasi goreng apa aja kak,tanya_menu,template
+37,halo kak hari rabu buka kada?,tanya_toko,template
+38,"pelayanannya kurang ramah, tapiii harganya murah buat mahasisaw.",ulasan,template
+39,"halo kak kemarin makan di sini enak banget, nasi goreng pokpok telur harganya berapa",tanya_menu,template
+40,Lewat mana kalo dai gor segiri tuh?,tanya_toko,template
+41,drvier grab belum datang dong!,lainnya,template
+42,bisa bungkus nasgor belacan ga,tanya_menu,template
+43,kak porsi nasi goreng gila banyak ga,tanya_menu,template
+44,psanan grabfood saya sampai mana?,lainnya,template
+45,permissi tuh,lainnya,template
+46,tambah pilihan minuman dong ae,ulasan,template
+47,tambahin level pedas ya dong,ulasan,template
+48,"bang, kemasinan banget terus saran buat bang jun, bikin menu dessert.",ulasan,template
+49,Halo kak porsinya sedikit ga sebanding harga,ulasan,template
+50,bang jun alamatnya dimana ya,tanya_toko,template
+51,kak admin porsi nsai goreng gila banyak ga,tanya_menu,template
+52,mau psn nasgor pokpok pake saos gojuchang ae,pesan,template
+53,bisa pesan buat jam 19.00 ga deh?,pesan,template
+54,"bang enak banar kemarin, bisa minta ayam katsu ga pedas tuh??",tanya_menu,template
+55,ada menu vegetarian ga tuh,tanya_menu,template
+56,"kak saran: mejanyaaa kotor terus saran aja, buka lebih malam",ulasan,template
+57,halo mau tanya nasi goreng belacan itu yang mana kak,tanya_menu,template
+58,tolong banntu kerjain tugas bahasa inggris deh!,lainnya,template
+59,mksh ya kak?,lainnya,template
+60,halo kak saran: mejanya kotor,ulasan,template
+61,Kak admin ada parkiran ga dong,tanya_toko,template
+62,"halo kak saran: nasi goreng sosis nya enak banget, saran aja, buka lebih malam",ulasan,template
+63,Lewat mana kalo dari jl pramukaa kak,tanya_toko,template
+64,nasgor katus pake nasi ga tuh??,tanya_menu,template
+65,"Pelayanannya kurang ramah, tapi tambahin level pedas ya deh.",ulasan,template
+66,kak kemasinan bgt,ulasan,template
+67,ada promo 15 ribu dapet 2 ga ya?,lainnya,template
+68,"halo udah sering beli di sini, reservasi buat rame-rame bisa",pesan,template
+69,tempatnya nyaman terus udah nunggu 30 menit kada ada kabar.,ulasan,template
+70,tolong tambahin meja tuh,ulasan,template
+71,lewat mana kalo dari pasar segiri dong,tanya_toko,template
+72,"mau kasih masukan, mejanya kotor dong",ulasan,template
+73,"kenyang bgt dan murah, nasi goreng pokpok nya kurang matang",ulasan,template
+74,halo oke siap,lainnya,template
+75,mau pesan mie goreng katsu pake saos gojuchang,pesan,template
+76,"permisi kritik dikit: cepet banget masaknya, tapi mending harganya diturunin dikit",ulasan,template
+77,rekomendasi animee bagus dong,lainnya,template
+78,cara bkiin pempek gmn?,lainnya,template
+79,Cara bikin soto banjar gimana bang,lainnya,template
+80,39 x 65 berapa ae!,lainnya,template
+81,bang jun saos salted egg rasanya gimana?,tanya_menu,template
+82,"Oh iya, hari kamis buka ga",tanya_toko,template
+83,nasi goreng katsu telur harganya brp dong?,tanya_menu,template
+84,ada tempat duduk di lura ga dong,tanya_toko,template
+85,handak pesen nasi goreng gila sama pok-pok,pesan,template
+86,"kak admin kemarin makan di sini, porsinya pas bgt deh",ulasan,template
+87,"Halo kak boleh order dulu chicken pokpok, ntar diambil jam setengah 8",pesan,template
+88,"mau kasih masukan, saran buat bang jun, bikin menu minuman dingin kak",ulasan,template
+89,"Saran: mending harganya diturunin dikit, tambah pilihan minuman dong kah",ulasan,template
+90,hari kamis buka sampe jam berapa ya,tanya_toko,template
+91,halo p,lainnya,template
+92,bg adaaa cabang lain ga,tanya_toko,template
+93,"mau kasih masukan, porsinya pas banget bang",ulasan,template
+94,50 x 46 berapa,lainnya,template
+95,bisa ganti saos salted egg ga kak,tanya_menu,template
+96,"permisi saran: enak banget nasgor pokpok nya, tapi nasgor pokpok nya enak banget.",ulasan,template
+97,bang jun dari jl pramuka ke kedai jauh ga,tanya_toko,template
+98,cuaca di samarinda hari iniii gimana nih,lainnya,template
+99,bang ada tempat duduk di luar ga,tanya_toko,template
+100,hari minggu buka ga,tanya_toko,template
+101,"bang, nasi goreng pokpok telur nya kebanyakan minyak bang",ulasan,template
+102,menu paling laris apa tuh,tanya_menu,template
+103,handak tnaya nasi goreng gila itu yang mana nih?,tanya_menu,template
+104,min dari citra niaga ke kedai jauh ga dong,tanya_toko,template
+105,"kritik dikit: makasih bang, makanannya enak terus harganya murah buat mahasiswa",ulasan,template
+106,ada nasi goreng apa aja deh?,tanya_menu,template
+107,tutup jam brp deh,tanya_toko,template
+108,"udah sering beli di sini, handak tanya nasi gorneg katsu itu yang mana",tanya_menu,template
+109,ayam pokpok pake nasi ga,tanya_menu,template
+110,"Handak kasih masukan, rasanya konsisten tiap beli terus makanannya dingin pas sampe tuh",ulasan,template
+111,cuaca di samarinda hri ini gmn,lainnya,template
+112,terjemahin ke bahasa jepang doong,lainnya,template
+113,"tadi udah mampir, makasih ya, saos kari itu pedas ndak?",tanya_menu,template
+114,halo buka jam berapa kak?,tanya_toko,template
+115,sip kak?,lainnya,template
+116,tolong bantu kerjain tugas statistika ae,lainnya,template
+117,"Misi bang kemarin makan di sini, mending harganya diturunin dikit",ulasan,template
+118,misi bang bisa minta ayam katsu ga pedas deh,tanya_menu,template
+119,halo kak ada minuman apa aja ya,tanya_menu,template
+120,saran: mejanya kotor,ulasan,template
+121,"kemarin makan di sini enak banget, order mie goreng telur dua porsi kah",pesan,template
+122,"halo bang, jam operasional hari rabu gimana?",tanya_toko,template
+123,bs makan di tempat ga,tanya_toko,template
+124,mau pesan 40 porsi buat acara syukuran deh,pesan,template
+125,permisi okee siap,lainnya,template
+126,halo nasi goreng sosis harganya berapa?,tanya_menu,template
+127,"bg tolong tambahin mea, tapi kecewa banget sama kentang goreng nya",ulasan,template
+128,bisa ganti saos sambal matah ga tuh,tanya_menu,template
+129,berapa harga mie bangjades,tanya_menu,template
+130,halo bs psn buat jam 12 siang ga,pesan,template
+131,Mau tanya nasi goreng sosis itu yang mana deh,tanya_menu,template
+132,bang jun brp harga pok-pok,tanya_menu,template
+133,min ada nasi goreng apa aja,tanya_menu,template
+134,mau pesan mie nyemek pake saos bbq nih,pesan,template
+135,bisa tambah ekstra nasi di nasi goreng telur orak arik,tanya_menu,template
+136,"kemarin makan di sini, pelayanannya kurang ramah, udah nunggu 30 menit ga ada kabar",ulasan,template
+137,mau pesen mie goreng pokpok sama nasi goreng ya?,pesan,template
+138,adaaa musholla ndak tuh?,tanya_toko,template
+139,harga dolar hari ini berapa deh,lainnya,template
+140,"kemarin makan di sini, mending harganya diturunin dikit, harganya murah buat mahasiswa.",ulasan,template
+141,bg kedai bangjun dimana sih kah,tanya_toko,template
+142,pagi ok,lainnya,template
+143,94 x 39 berapa,lainnya,template
+144,"btw, mauu pesan nasi kotak buat kepanitiaan?",pesan,template
+145,handak tanya nasi goreng belacan itu yang mana deh,tanya_menu,template
+146,berapa harga nugget,tanya_menu,template
+147,"halo bang, handak psn pok-pok",pesan,template
+148,"bang, sebaiknya tambah menu menu sayur",ulasan,template
+149,pagi ae,lainnya,template
+150,skor borneo fc semalam berapa tuh,lainnya,template
+151,buka lowongan kerja kada ae,lainnya,template
+152,masih buka ga jam 19.00,tanya_toko,template
+153,bg tutup jam berapa bang,tanya_toko,template
+154,ada menu vegetarian ndak,tanya_menu,template
+155,bisa takeaway kada nasgor kampung,tanya_menu,template
+156,min nasi goreng pokpok saos teriyaki atau mayo enakan mana kah?,tanya_menu,template
+157,ada meja yg luas buat rame-rame kada deh,tanya_toko,template
+158,cuaca di balikpapan hari iniii gimana?,lainnya,template
+159,Ada info kosan murah ndak,lainnya,template
+160,"Bang, saos keju nya mantap tuh",ulasan,template
+161,Mau psn nasi goreng sosis?,pesan,template
+162,kak admin ada tempat duduk di luar ga,tanya_toko,template
+163,bs makan di tempat ga dong,tanya_toko,template
+164,ada toilet ndak ya?,tanya_toko,template
+165,nasi goreng telur orak arik saso barbeque atau padang enakan mana,tanya_menu,template
+166,pagi kak?,lainnya,template
+167,Chicken pokpok itu apa sih tuh,tanya_menu,template
+168,bg tempatnya ber-AC ga?,tanya_toko,template
+169,mau pesan chicken katsu tuh,pesan,template
+170,terjemahin ke bahasa jawa dog!,lainnya,template
+171,kedai bangjun dimana sih deh,tanya_toko,template
+172,ada temat duduk di luar ga kak,tanya_toko,template
+173,bisa minta nasi goreng ga pedas ae?,tanya_menu,template
+174,Pagi oke siap kak?,lainnya,template
+175,"halo kak bang, saos barbeque nya mantap",ulasan,template
+176,kriptografi itu apa sih kah??,lainnya,template
+177,bg berapa harga mie goreng tuh,tanya_menu,template
+178,saos kari itu pedas ga ya,tanya_menu,template
+179,"saosnya pelit banget, tp saran buat bang jun, bikin menu ayam geprek",ulasan,template
+180,Nugget saos keju atau mentai enakan mana,tanya_menu,template
+181,minta link google masp nya ya?,tanya_toko,template
+182,Permisi bs pre order nasi goreng sosis ga,pesan,template
+183,halo minta link googlee maps nya,tanya_toko,template
+184,halo ada menu veggetarian ndak,tanya_menu,template
+185,Terjemahin ke bahasa banjar dong bang,lainnya,template
+186,62 x 43 berapa?,lainnya,template
+187,jadwal bus damri kapan kah,lainnya,template
+188,kritik dikit: tambahin lveel pedas ya,ulasan,template
+189,reservasii buat rame-rame bs,pesan,template
+190,pesan nasi goreng telur ork arik 5 ya kak?,pesan,template
+191,terjemahin ke bahasa jepang dong tuh,lainnya,template
+192,pagi deh,lainnya,template
+193,ok pagi tuh?,lainnya,template
+194,"halo bang, porsinya sedikit ga sebanding harga, tapi kemasinan banget",ulasan,template
+195,"halo oh iya, brp hraga nasgor sosis bang?",tanya_menu,template
+196,Bang handak pesan nasi kotak buat ulang tahun,pesan,template
+197,"saran aja, buka lebih malam terus enak banar nasi goreng belacan nya deh.",ulasan,template
+198,bang jun psn lewat mana,pesan,template
+199,bang jun chicken pokpok sama nasi goreng katsu telur bedanya apa bang,tanya_menu,template
+200,"kemarin makan di sini, mie bangjades nya kurang matang",ulasan,template
+201,buuka lowongan kerja ga ya,lainnya,template
+202,nunggu lama bgt terus porsinya sedikit ga sebanding harga,ulasan,template
+203,Misi bang jam operasional hari rabu gimana bang,tanya_toko,template
+204,bg bisa pesan buat jam 18.30 ga,pesan,template
+205,saran: udah nunggu 30 menit ga ada kabar,ulasan,template
+206,kak kasu pedas ndak nih,tanya_menu,template
+207,"kemarin makan di sini enak banget, bisa makan di tempat ga",tanya_toko,template
+208,"min kemarin makan di sini enak banget, hari senin buka sampe jam berapa",tanya_toko,template
+209,26 x 19 berapa ya,lainnya,template
+210,halo kak saran: pesanan ga datang datang tuh,ulasan,template
+211,kak admin bs psn catering ga ya,pesan,template
+212,handak tanya ayam katsu itu yang mana,tanya_menu,template
+213,min dari big mall ke kedai jauh ga kak,tanya_toko,template
+214,"misi bang udah sering beli di sini, handak pesan banyak buat kegiatan ulang tahun ya??",pesan,template
+215,"misi bang saran: mending harganya diturunin dikit, kemasinan banget dong.",ulasan,template
+216,order pokpok 2 porsi?,pesan,template
+217,"kemarin makan di sini, tolong tambahin meja, tapi saran aja, buka lebih malam",ulasan,template
+218,iya kak halo,lainnya,template
+219,"halo bang, mau psn nasgor belacan",pesan,template
+220,"Mau kasih masukan, saosnya pelit banget",ulasan,template
+221,bang ada musholal ndak kak,tanya_toko,template
+222,"kak admin enak banget kemarin, mau booking meja buat 2 orang",pesan,template
+223,pok-pok satu ya tuh,pesan,template
+224,"btw, bs reservasi meja ga",pesan,template
+225,minta link gogle maps nya bang!,tanya_toko,template
+226,cra bikin nasi kuning gimana ae,lainnya,template
+227,"halo kak saran buat bang jun, bikin menu menu sayur, saran aja, buka lebih malam!",ulasan,template
+228,Skor timnas semalam brp ya,lainnya,template
+229,"oh iya, mie bangjades itu apa pang deh",tanya_menu,template
+230,halo kak ada toilet ga!,tanya_toko,template
+231,Permisi sebaiknya tambah menu miuman dingin,ulasan,template
+232,jadwal bus damri kapan nih?,lainnya,template
+233,harga emas hari ini berapa kak,lainnya,template
+234,"btw, jam operasional hari minggu gmn?",tanya_toko,template
+235,halo aku handak ayam pokpok tiga sama telur dadar,pesan,template
+236,link pemesanannya maa ae,pesan,template
+237,bang tutup jam brp bang,tanya_toko,template
+238,51 x 28 brp,lainnya,template
+239,"min kemarin makan di sini, kenyang banar dan murah dong",ulasan,template
+240,ada promo buat mahasiswa nddak nih?,lainnya,template
+241,Bang lewat mana kalo darii unmul ya,tanya_toko,template
+242,bg saos teriyaki rasanya gimana bang?,tanya_menu,template
+243,permisi nasgor kampung satuu ya,pesan,template
+244,tempatnya ber-AC ga bang,tanya_toko,template
+245,buka tiap hari ga ae,tanya_toko,template
+246,"bg halo bang, ada wifiii ga nih",tanya_toko,template
+247,handak melamar kerja tuh,lainnya,template
+248,Harga di grabfood kok beda ya,lainnya,template
+249,permisi minta link google maps nya ya,tanya_toko,template
+250,kak lewat mana kalo drai big mall ae?,tanya_toko,template
+251,halo ada nasi goreng apa ae,tanya_menu,template
+252,"halo kak enak banget kemarin, rekomendasi menu yang ga pedes dong?",tanya_menu,template
+253,level pedas nasgor sosis berapa nih?,tanya_menu,template
+254,makasih ya pagi,lainnya,template
+255,bang jun minta link google maps nya bang??,tanya_toko,template
+256,"bang jun kemarin makan di sini, saos barbeque nya mantap, tp tambahin level pedas ya",ulasan,template
+257,Kritik dikit: tambah pilihan minuman dong kah,ulasan,template
+258,mauuu pesan nasi goreng kampung,pesan,template
+259,pok-pok saos mayo atau lada hitam enakan mana dong,tanya_menu,template
+260,misi bang ada colokan ga,tanya_toko,template
+261,nasi goreng katsu itu apa sih,tanya_menu,template
+262,"Handak kasih masukan, porsinya sedikit kada sebanding harga, tambah pilihan minuman dong.",ulasan,template
+263,kak admin mau booking meja buat 4 orang,pesan,template
+264,reservasi buat rame-rrame bs,pesan,template
+265,halo bisa pre order nasi goreng pokpok ga,pesan,template
+266,bg ada minuman apa aja nih,tanya_menu,template
+267,mie bangjades satu ya,pesan,template
+268,mau pesan nasi kotak buat kumpul kelas dong,pesan,template
+269,"Bang jun enak bgt kemarin, kentang goreng ada isian apa aja",tanya_menu,template
+270,gimana carra pesannya,pesan,template
+271,"kak bang, nasi goreng telur orak arik fvorit sy di sini.",ulasan,template
+272,nasgor belacan saos sambal matah atau barbeque enakan mana,tanya_menu,template
+273,bang jun tempatnya ber-AC ga?,tanya_toko,template
+274,ada menu vegetarian ga bang,tanya_menu,template
+275,"permisi mau kasih masukan, recommended deh buat anak kos, porsinya pas bgt nih",ulasan,template
+276,kak admin mending harganya diturunin dikit kah,ulasan,template
+277,"tadi udah mampir, makasih ya, handak tanya nugget itu yang mana nih",tanya_menu,template
+278,Kak admin chicken katsu saos kari atau mentai enakna mana?,tanya_menu,template
+279,nasi goreng belacan satu ya kah?,pesan,template
+280,pesan nasi goreng telur orak arik satu ya,pesan,template
+281,min lokasinya dimana dong,tanya_toko,template
+282,rekomendasi menuu yang ndak pedes dong,tanya_menu,template
+283,bisa kerja sm endorse kada?,lainnya,template
+284,nasgor sosis sama ayam pokpok bedanya apa,tanya_menu,template
+285,Permisi porsinya sedikit ndak sebanding harga,ulasan,template
+286,mau tanya katsu itu yg mana,tanya_menu,template
+287,"kritik dikit: makasih bang, makanannya enak",ulasan,template
+288,"bang, saran buat bang jun, bikin menu ayam geprek",ulasan,template
+289,"tadi udah mampir, makasih ya, bisa request nasi goreng pokpok telur tanpa sayur",tanya_menu,template
+290,"mau kasih masukan, mie goreng pokpok nya kurang matang",ulasan,template
+291,bg ada tempat duduk di luar ga,tanya_toko,template
+292,terjemahin ke bahasa jepang dong bang,lainnya,template
+293,"min boleh order dulu pok-pok, ntar diambil jam 12 siang",pesan,template
+294,halo kak lokasinya diana deh,tanya_toko,template
+295,rekomendasi drakor bgaus dong?,lainnya,template
+296,"saran: pelayanannya ramah, harganya murah buat mahasiswa",ulasan,template
+297,"tadi udah mampir, mksh ya, menu paling larris apa?",tanya_menu,template
+298,nasi goreng katsu sama mie goreng telur bedanya apa,tanya_menu,template
+299,hari minggu buka sampe jam brp tuh,tanya_toko,template
+300,ada diskon ga bang,lainnya,template
+301,"makanannya dingin pas sampe, tapi makasih bang, makanannya enak kah",ulasan,template
+302,bang jun bka tiap hari ga,tanya_toko,template
+303,halo kak bisa makan di tempat ga?,tanya_toko,template
+304,ada nasi goreng apa aja kah,tanya_menu,template
+305,"halo bang, pesan lewat mana",pesan,template
+306,nasgor belacan satu ya tuh,pesan,template
+307,permisi kritik dikit: porsinya sedikit ga sebanding harga ya,ulasan,template
+308,Mau pesan banyak buat kegiatan arisan kak,pesan,template
+309,"tadi udah mampir, makasih ya, ada toilet ga tuh",tanya_toko,template
+310,ada promooo buat mahasiswa ga,lainnya,template
+311,"kak admin kemarin makan di sini, ayam katsu nya kurang matang",ulasan,template
+312,cara bikin nasi kuning gimana kah,lainnya,template
+313,pagi bang?,lainnya,template
+314,"enak banget kemarin, reservasi buat rame-rame bisa kak?",pesan,template
+315,harga di grabfood kok beda nih?,lainnya,template
+316,saran: kemasinan banget terus cepet banget masaknya!,ulasan,template
+317,"bang jun btw, ada musholla kada",tanya_toko,template
+318,libbur hari apa,tanya_toko,template
+319,salam kenal dong,lainnya,template
+320,min level pedas nasi goreng sosis berapa deh,tanya_menu,template
+321,"misi bang halo bang, link pemesanannya manaa",pesan,template
+322,bang tempatnya kurang bersih.,ulasan,template
+323,alamatnya dimana ya nih,tanya_toko,template
+324,bg link pemesanannya mana?,pesan,template
+325,p ae,lainnya,template
+326,min kritik dikit: pesanan ga datang datang kah,ulasan,template
+327,"Permisi boleh order dulu mie nyemek, ntar diambil jam setengah 8 nih?",pesan,template
+328,rekomendasi laguu bagus dong?,lainnya,template
+329,halo kak saos bbq rasanya gmn deh,tanya_menu,template
+330,gravitasi itu apa sih ae,lainnya,template
+331,katsu satu ya!,pesan,template
+332,kak bs reservasi meja ga,pesan,template
+333,"permisi tadi udah mampir, makasih ya, gimana cara pesannya??",pesan,template
+334,"halo kak kritik dikit: mie goreng nya kurang matang, tp tolong tambahin meja tuh.",ulasan,template
+335,mau pesen pok-pok sama nasi goreng pokpok,pesan,template
+336,"misi bang mau kassih masukan, tambahin level pedas ya, tambah pilihan minuman dong",ulasan,template
+337,bang jun psn lewat mana tuh,pesan,template
+338,Ada info kosan murah kada,lainnya,template
+339,permisi buka cabang di dekat kampus dong terus pelayanannya kurang ramah.,ulasan,template
+340,"kritik dikit: rasanya konsisten tiaap beli, tambah pilihan minuman dong kah.",ulasan,template
+341,halo saosnya pelit bgt kak,ulasan,template
+342,bs pre order pokpok ga nih??,pesan,template
+343,terjeemahin ke bahasa jepang dong,lainnya,template
+344,Ada cabang lain kada nih?,tanya_toko,template
+345,mejanya kotor bang,ulasan,template
+346,mau pesan pokp-ok pake saos gojuchang,pesan,template
+347,Bang jun bs pesan catering ga??,pesan,template
+348,bisa pre order nasgor sosis ga ya,pesan,template
+349,Link pemesanannya mna?,pesan,template
+350,"permisi handak kasih masukan, saosnya pelit banar",ulasan,template
+351,bang jun nugget harganya berapa tuh?,tanya_menu,template
+352,handak pesan mie goreng telur pake saos lada hitam kak?,pesan,template
+353,ukuran nasgor kasu segede apa,tanya_menu,template
+354,"oh iya, lokasinya dimana deh",tanya_toko,template
+355,bs kerja sama endorse ga kah,lainnya,template
+356,bg buka cabang di dekat kampus dong bang!,ulasan,template
+357,"bang, porsinya pas banar terus harganya murah buat mahasiswa ya",ulasan,template
+358,"Kak admin mau ksaih masukan, tempatnya nyaman, tapi saos barbeque nya mantap ae",ulasan,template
+359,order nugget 2 porssi?,pesan,template
+360,"kak admin bang, porsinya pas banget!",ulasan,template
+361,pesanan grabfood sy sampe mana tuh?,lainnya,template
+362,Permisi link pemesanannya mana tuh,pesan,template
+363,Ada colokan ndak nih?,tanya_toko,template
+364,bisa pre order mie goreng nyemek ga?,pesan,template
+365,Ukuran nasi goreng sosis segede apa,tanya_menu,template
+366,"halo kak kemarin makan di sini, mejanya kotor, kenyang bangeet dan murah",ulasan,template
+367,siapa presiden indonesia sekarang nih,lainnya,template
+368,"misi bang bang, saos barbeque nya mantap terus pelayanannya kurang ramah",ulasan,template
+369,"btw, buka tiap hariii ga deh",tanya_toko,template
+370,halo kak selasa libur ga,tanya_toko,template
+371,"tempatnya nyaman, porsinay pas banget bang",ulasan,template
+372,saran: pesanan ga datang datang ya,ulasan,template
+373,mau booking meja buat 3 orang dong,pesan,template
+374,bang bisa request nasgor kampung tnpa timun,tanya_menu,template
+375,driver grab belum datang kak,lainnya,template
+376,ada info drakkor murah ga?,lainnya,template
+377,halo mejanya kotor,ulasan,template
+378,"handak kasih masukan, makanannya dingin pas sampe nih",ulasan,template
+379,saran: rasanya konsisten tiap beli.,ulasan,template
+380,halo pagi dong,lainnya,template
+381,kecewa banar sama chicken katsu nya,ulasan,template
+382,cara bikin bolu gimana bang?,lainnya,template
+383,Halo kak bisa bungkus katsu ga nih,tanya_menu,template
+384,"kritik dikit: udah nunggu 30 menit ga ada kabar, tapi saran buat bang jun, bikin menu es teh",ulasan,template
+385,hai kak halo,lainnya,template
+386,"kemarin makan di sini, mejanya kotor terus saaran buat bang jun, bikin menu dessert",ulasan,template
+387,bang ada musholla nddak ae?,tanya_toko,template
+388,"Saran: tambah pilihan minuman dong, tambahin level pdeas ya",ulasan,template
+389,"bang jun saos lada hitam nya mantap, rasanya hambar nih!",ulasan,template
+390,ada musholla kaa,tanya_toko,template
+391,psn nasi goreng katsu telur satu ya deh,pesan,template
+392,salam kenal makasih ya bang,lainnya,template
+393,mau pesen pok pok sama nasgor pokpok kak,pesan,template
+394,halo kak ada colokan ga,tanya_toko,template
+395,permisi libur hari apa nih,tanya_toko,template
+396,recomemnded deh buat anak kos ya,ulasan,template
+397,bisa bungkus nasi goreng pokpok telur ga?,tanya_menu,template
+398,"udah sering beli di sini, bisa pre order mie goreng telur ga?",pesan,template
+399,bisa ngutang dulu ga ya?,lainnya,template
+400,Ada cabang lain ga ae,tanya_toko,template
+401,kemasinan banget dong,ulasan,template
+402,nasgor pokpok itu apa sih?,tanya_menu,template
+403,"udah sering beli di sini, nasi goreng pokpok ada isian apa ae bang",tanya_menu,template
+404,handak psn banyak buat kegiatan arisan ae,pesan,template
+405,order ayam pokpok 3 porsi tuh,pesan,template
+406,kamis libur ga?,tanya_toko,template
+407,"misi bang bang, recommended deh buat anak kos, tapi buka cabang di dekat kampus dong.",ulasan,template
+408,harga bensin hari ini brp?,lainnya,template
+409,misi bang tempatnya kurang bersih,ulasan,template
+410,harri kamis buka sampe jam berapa,tanya_toko,template
+411,"kak admin kemarin makan di sini, saran buat bang jun, bikin menu kopi, saos sambal matah nya mantap",ulasan,template
+412,driver grab belum datang tuh,lainnya,template
+413,ada musholla ga dong?,tanya_toko,template
+414,bisa request pok pok tanpa timun kah,tanya_menu,template
+415,halo terima kasih bnag?,lainnya,template
+416,kak masih buka ga jam 18.30 ae,tanya_toko,template
+417,ada parkiran kada,tanya_toko,template
+418,permisi nugget sama nasi goreng telur orak arik bedanya apa tuh,tanya_menu,template
+419,kak admin gimana cara pesannya,pesan,template
+420,masih buka ga jam 18.30 deh,tanya_toko,template
+421,"bang, mie goreng nyemek favorit saya di sini, pelayanannya ramah",ulasan,template
+422,alamtnya dimana ya nih,tanya_toko,template
+423,mau psn 60 porsi buat acara buka puasa,pesan,template
+424,min jam operasional hari jumat gmiana tuh,tanya_toko,template
+425,kak keai bangjun dimana sih tuh,tanya_toko,template
+426,"bang, pok-pok favorit saya di sini",ulasan,template
+427,ada nasi goreng apa aja bang,tanya_menu,template
+428,kak admin nasi goreng pokpok telur saos teriyaki atau lada hitam enakan mana?,tanya_menu,template
+429,bg patokannya apa,tanya_toko,template
+430,mie goreng pokpok itu apa sih tuh,tanya_menu,template
+431,bang alamatnya dimana ya kak,tanya_toko,template
+432,halo lewat mana kalo dari umkt,tanya_toko,template
+433,ada meja yg luas buta rame-rame kadaaa?,tanya_toko,template
+434,"kritik dikit: udah nunggu 30 menit ga ada kabar, tapi tempatnya kurang bersih",ulasan,template
+435,bang jun tempatnya kurag bersih dong.,ulasan,template
+436,bang jun lewat mana kalo dari citra niaga,tanya_toko,template
+437,ada menu yg harganya dibawah 15 ribu kada,tanya_menu,template
+438,pesanan grabfood sy sampe mana kah?,lainnya,template
+439,bs tambah ekstra nasi di mie goreng deh??,tanya_menu,template
+440,misi bang pesan lewat mana?,pesan,template
+441,"Bang, nasinya keras bang",ulasan,template
+442,"mau kasih masukan, tolong tambah parkiran, tp tmabah pilihan minuman dong deh.",ulasan,template
+443,"kemmarin makan di sini, tempatnya nyaman, saos salted egg nya mantap kah",ulasan,template
+444,Ada tempat duduk di luar kada tuh??,tanya_toko,template
+445,"halo bang, mau pesan pok pok",pesan,template
+446,handak pesan mie bangjades tuh,pesan,template
+447,nasi goreng satu ya tuh,pesan,template
+448,67 x 16 brp nih,lainnya,template
+449,kamis libru ga dong,tanya_toko,template
+450,"kemarin makan di sini, tolong tambah parkiran deh",ulasan,template
+451,mau pesen mie goreng telur sm ayam katsu?,pesan,template
+452,62 x 29 berapa dong?,lainnya,template
+453,"saran: tambahin level pedas ya, porsinya pas banget",ulasan,template
+454,mau psn nasgor kampung,pesan,template
+455,rekomendasi lagu bagus dog,lainnya,template
+456,tolong bantu kerjain tugas struktur data dong,lainnya,template
+457,min bisa makan di tempat ga,tanya_toko,template
+458,nasi goreng pokpok harganya brp?,tanya_menu,template
+459,mau pesan mie goreng deh?,pesan,template
+460,assalamualaikum tuh?,lainnya,template
+461,Buka cabang di dekat kampus dong,ulasan,template
+462,level pedas mie goreng berapa?,tanya_menu,template
+463,nugget pake nasi ndak,tanya_menu,template
+464,"saran: rasanya konsisten tiap beli, tolong tabah parkiran tuh",ulasan,template
+465,Adaaa info drakor murah ga?,lainnya,template
+466,tolong bantu kerjain tugas statistika nih?,lainnya,template
+467,Bisa reservasi meja ga kak?,pesan,template
+468,Nasi goreng satu ya?,pesan,template
+469,72 x 46 brp,lainnya,template
+470,krritik dikit: cepet banget masaknya.,ulasan,template
+471,ada menu yg harganya dibawah 15 ribu ndak?,tanya_menu,template
+472,cuaca di bontang hari ini gimanaaa,lainnya,template
+473,buuka jam brp ae?,tanya_toko,template
+474,"Mau kasih masukan, mejanya kotor, tapi kenyang banget dan murah",ulasan,template
+475,Terima kasih bang dong,lainnya,template
+476,Level pedas nasi goreng brp,tanya_menu,template
+477,kak menu paling laris apa ae,tanya_menu,template
+478,18 x 28 berapa ae,lainnya,template
+479,35 x 54 berapa,lainnya,template
+480,Ada wiif ga tuh?,tanya_toko,template
+481,kak patokannya apa ya,tanya_toko,template
+482,"kemarin makan di sini, tempatnya kurang bersih, recommended deh buat annak kos.",ulasan,template
+483,permisi order katsu satu porsi,pesan,template
+484,"saran: porsinya sedikit ga sebanding harga, tapi pelayanannya kurang ramah",ulasan,template
+485,halo kak bisa pesan catering kada?,pesan,template
+486,oke deh deh?,lainnya,template
+487,sekarang buka ga ae,tanya_toko,template
+488,oke deh sip?,lainnya,template
+489,masih buka kada jam 12 siang??,tanya_toko,template
+490,pesanan saya salah terus nunggu lama banget ya,ulasan,template
+491,kritik dikit: rasanya konsisten tiap beli terus ayam pokpok nya enak banget kah.,ulasan,template
+492,"makasih bang, makanannya enak, tapi enak banget nasi goreng katsu telur nya",ulasan,template
+493,Pok pok harganya berapa ya?,tanya_menu,template
+494,halo bs tambah estra nasi di nasi goreng telur orak arik kah,tanya_menu,template
+495,alamatnya diana ya kah,tanya_toko,template
+496,bisa request pok pok tanpa sayur ya?,tanya_menu,template
+497,"kemarin makan di sini enak banget, mie gorreng bs dibungkus ga, nasinya dipisah",tanya_menu,template
+498,bang isi chicken katsu apa ae ya,tanya_menu,template
+499,"bang, tempatnya kurang bersih terus recommended deh buat anak kos kah",ulasan,template
+500,halo rekomendasi menu yaang ndak pedes dong nih,tanya_menu,template
+501,56 x 52 berapa dong,lainnya,template
+502,"kemarin makan di sini, rasanya hambar",ulasan,template
+503,halo kak tutup jam brp,tanya_toko,template
+504,lewat mana kalo dari unuml deh,tanya_toko,template
+505,makasih ya oke deh,lainnya,template
+506,kak admin ada colookan kada,tanya_toko,template
+507,handak booking meja buat 1 orang?,pesan,template
+508,assalaualaikum bang?,lainnya,template
+509,Gimana caraa pesannya deh,pesan,template
+510,Lewat mana kalo dari pasar segiri ae,tanya_toko,template
+511,driver gab belum datang nih?,lainnya,template
+512,Cuaca di jakarta hrai ini gimana bang,lainnya,template
+513,selamat siaang halo?,lainnya,template
+514,Saran: nasi goreng katsu nya kebanyakan minyak bang,ulasan,template
+515,pesan mie goreng nyemek dua ya bang?,pesan,template
+516,berapa harga mie nyemek,tanya_menu,template
+517,kartu member adaa ndak tuh,lainnya,template
+518,Cuaca di samarinda hari ini gmn tuh?,lainnya,template
+519,level pedas ayam katsu brp deh,tanya_menu,template
+520,"udah nunggu 30 menit ga ada kabar, tapi saos mentai nya mantap dong",ulasan,template
+521,mau pesan 100 porsi buat acara ulang tahun dong,pesan,template
+522,skor persija semalam berapa bang,lainnya,template
+523,bisa request pok-pok tannpa sayur bang?,tanya_menu,template
+524,ada promo 10 ribu dapet 2 ga kak,lainnya,template
+525,Halo deh,lainnya,template
+526,"kemarin makan di sini, saosnya pelit banget terus enak banget nasi goreng pokpok nya",ulasan,template
+527,min saran: tolong tambahin meja,ulasan,template
+528,tolong bantu kerjan tugas kalkulus bang,lainnya,template
+529,inflasiii itu apa pang?,lainnya,template
+530,halo ada menu yg harganya dibawah 25 ribu ga bang,tanya_menu,template
+531,gimana cara pesnanya ae,pesan,template
+532,ada wifii ga,tanya_toko,template
+533,"min bang, raanya konsisten tiap beli ya",ulasan,template
+534,"bang, saran buat bang jun, bikin menu kopi, tolong tambahin meja ae",ulasan,template
+535,saos mayo rasanya gimana deh,tanya_menu,template
+536,"pesanan ga datang datang, tp pelayanannya kurang ramah dong",ulasan,template
+537,isi nasi goreng pokpok apa aja deh,tanya_menu,template
+538,kedainya di jalan apa kah,tanya_toko,template
+539,permisi tambah pilihan minuman dong nih.,ulasan,template
+540,bisa bungkus aam pokpok ga,tanya_menu,template
+541,"handak kasih masukan, tempatnya kurang bersih",ulasan,template
+542,"bang jun kemarin makan di sini enak banget, ada wifi ndka?",tanya_toko,template
+543,ayam pokpok bisa pake saos keju ga?,tanya_menu,template
+544,hai kak oke deh,lainnya,template
+545,"bg saran aja, buka lbh malam kak",ulasan,template
+546,"udah sering beli di sini, buka tiap hari ga kak",tanya_toko,template
+547,ayam pokpok ada isian apa aja,tanya_menu,template
+548,saran: pelayanannya kurang ramah,ulasan,template
+549,kak admin telur dadar harganya berapa,tanya_menu,template
+550,drriver grab belum datang tuh?,lainnya,template
+551,bs tambah ekstra saus di nasi goreng katsu kak,tanya_menu,template
+552,"mau kasih masukan, mie goreng pokpok favorit saya di sini kak",ulasan,template
+553,permisi mau psn mie goreng pake saos sambal matah,pesan,template
+554,Ada voucher kada,lainnya,template
+555,"permisi boleh order dulu chicken katsu, ntar diambil jam jam 5?",pesan,template
+556,Halo ada parkiran ga,tanya_toko,template
+557,bisa bungkus nasi goreng kampung ga ae,tanya_menu,template
+558,selamat siang kak,lainnya,template
+559,bang reservasi buat rame-rame bisa bang,pesan,template
+560,order nsi goreng 1 porsi?,pesan,template
+561,Bisaa pesan catering ga tuh,pesan,template
+562,lokasinya dimana deh,tanya_toko,template
+563,min keai bangjun dimana sih dong,tanya_toko,template
+564,"tadi udah mampir, mksh ya, ada cabang lain ga ya",tanya_toko,template
+565,nasgor kampung itu apa pang deh,tanya_menu,template
+566,hari jumat buka ndak nih,tanya_toko,template
+567,driver grab belum datng bang?,lainnya,template
+568,handak melamar kerjaaa deh,lainnya,template
+569,Pagi assalamualaikum ya,lainnya,template
+570,89 x 66 brp,lainnya,template
+571,halo sekarang buka kada,tanya_toko,template
+572,reservasii buat rame-rame bs ae,pesan,template
+573,makasih ya ya?,lainnya,template
+574,98 x 47 berapa bang?,lainnya,template
+575,"min handak kasih masukan, makanannya dingiin pas sampe",ulasan,template
+576,"permisi pesanan ga datang datang, tapi pelayanannya kurang ramah deh",ulasan,template
+577,nasi goreng harganya berapa,tanya_menu,template
+578,"kemarin makan di sini enak banget, lewat mana kalo dari unmul deh??",tanya_toko,template
+579,"kak admin btw, gimana cara pesannya?",pesan,template
+580,level pedas nasi goreng sosis berapa,tanya_menu,template
+581,"Kritik dikit: pesanan ga datang datang, tapi nasinya keras",ulasan,template
+582,halo kak minggu libur ga,tanya_toko,template
+583,tambah pilihan minuman dong dong,ulasan,template
+584,isi nasi goreng pokpok telur apa aja bang?,tanya_menu,template
+585,katsu sm ayam pokpok bedanya apa?,tanya_menu,template
+586,nassgor pokpok harganya berapa,tanya_menu,template
+587,Hari sabtu buka ga deh,tanya_toko,template
+588,ada promo buat mahasiswa ga ya?,lainnya,template
+589,"kritik dikit: saran buat bang jun, bikin menu menu sayur terus nasi goreng pokpok telur favorit saya di sini",ulasan,template
+590,bg porsinya sedikit ga sebanding harga,ulasan,template
+591,skor persija semalm berapa,lainnya,template
+592,Ada meja yg lusa buat rame-rame ga tuh?,tanya_toko,template
+593,halo kak minta link google maps nya?,tanya_toko,template
+594,mau pesan nasi goreng katsu pake saos padang,pesan,template
+595,ok selamat siang,lainnya,template
+596,tutup jam berapa kah??,tanya_toko,template
+597,bs request mie goreng telur tanpa bawang goreng,tanya_menu,template
+598,permisi rekomendasi menu yg ga pedes dong nih,tanya_menu,template
+599,"enak banget kemarin, patokannya apa dong?",tanya_toko,template
+600,nasi goreng katsu sama ayam pokpok bedanya apa nih,tanya_menu,template
+601,"udah sering beli di sini, mau pesan 50 porsi buat acara arisan",pesan,template
+602,chicken pokpok nya enak banget,ulasan,template
+603,p kak,lainnya,template
+604,"halo kak chicken pokpok bisa dibungkus ga, nasinyaaa dipisah",tanya_menu,template
+605,ada promo 10 ribu dapet 2 kada dong,lainnya,template
+606,bang jun mending harganya diturunin dikit tuh,ulasan,template
+607,"udah sering beli di sini, alamatnya dimana ya",tanya_toko,template
+608,pesanan grabfood saya sampai mana ya,lainnya,template
+609,Bs pre order kentang goreng ga?,pesan,template
+610,"mau kasih masukan, nasgor pokpok favorit saya di sini ae.",ulasan,template
+611,ada minuman apa ae ya?,tanya_menu,template
+612,misi bang tutup jam brp ae,tanya_toko,template
+613,tes oke siap?,lainnya,template
+614,mauu jadi supplier ayam dong,lainnya,template
+615,bs takeaway ga mie goreng nyemek,tanya_menu,template
+616,"kemarin makan di sini, rasanya konsisten tiap beli kak",ulasan,template
+617,bisa bunggkus mie bangjades ga,tanya_menu,template
+618,ada vooucher ga tuh,lainnya,template
+619,"Kemarin makan di sini, mie nyemek favorit saya di sini ya",ulasan,template
+620,Bang jun tepatnya ber-ac ga deh,tanya_toko,template
+621,bisa takeaway ga nasgor sosis deh,tanya_menu,template
+622,bang jun porsi nasgor belacan banyak ga,tanya_menu,template
+623,ada saos apa aja deh,tanya_menu,template
+624,permisi nasi goreng sosis saatu ya??,pesan,template
+625,kritik dikit: tolong tambah parkiran kak!,ulasan,template
+626,"permisi mix platter bisa dibungkus ga, nasinya dipisah kak",tanya_menu,template
+627,jumat libur ndak,tanya_toko,template
+628,ada saos apa aja bang??,tanya_menu,template
+629,Halo ada menu vegetarian ga,tanya_menu,template
+630,halo kak ada wfii ga ae?,tanya_toko,template
+631,bang jun mie bangjades pedas ndak dong?,tanya_menu,template
+632,bg nasgor gila harganya berapa deh,tanya_menu,template
+633,bang kedai bangjun dimana pang,tanya_toko,template
+634,nugget harganya berapa,tanya_menu,template
+635,"kak btw, jam operasional hari rabu gimana",tanya_toko,template
+636,Kak mau psn nasi kotak buat kepanitiaan,pesan,template
+637,"handak kasih masukan, tambahin level pedas ya, tapi mksh bang, makanannya enak",ulasan,template
+638,Cara bikin pempek gmn!,lainnya,template
+639,kak admin minta link google masp nya,tanya_toko,template
+640,ada diskon ga kah,lainnya,template
+641,tolong bantu kejain tugas algoritma nih!,lainnya,template
+642,"kak bang, mejanya kotor deh",ulasan,template
+643,mau pesen nasi goreng belacan sm mie goreng katsu tuh,pesan,template
+644,cara bikin bolu gmn dong?,lainnya,template
+645,bang jun telur mata sapi harganya berapa kak,tanya_menu,template
+646,chicken katsu bisa pake saos lada hitam ga,tanya_menu,template
+647,driver grab blm datang kak,lainnya,template
+648,min saran: udah nunggu 30 menit ga ada kabar,ulasan,template
+649,"halo bang, ada tempat duduk di luar ga?",tanya_toko,template
+650,"kemarin makan di sini, nugget nya kurang matang, enak banget nugget nya",ulasan,template
+651,gimna cara pesannya ae,pesan,template
+652,saran: pelayanannya kurang ramah terus tambahin level pedas ya ya,ulasan,template
+653,bang jun kentang goreng saos kari atau gojuchang enakan mana,tanya_menu,template
+654,saran: nunggu lama banget,ulasan,template
+655,Reservasi buat rame-rame bisa dong?,pesan,template
+656,Bisa ngutang dulu ga deh,lainnya,template
+657,"kak enak banar kemarin, ayam pokpok saos salted egg atau teriyaki enakan mana nih?",tanya_menu,template
+658,bisaa ngutang dulu ga,lainnya,template
+659,ada musholla ga deh?,tanya_toko,template
+660,ada cabang lain ndak ae?,tanya_toko,template
+661,mau melaar kerja tuh?,lainnya,template
+662,selamat siang makasih ya tuh?,lainnya,template
+663,"Nasinya keras, tapi tambah pilihan minuman dong deh",ulasan,template
+664,67 x 92 berapa,lainnya,template
+665,kak pesan nasi goreng telur orak arik 5 ya,pesan,template
+666,siapa pelatih timnas sekarang kah?,lainnya,template
+667,min bisa pesan catering ga ya,pesan,template
+668,kak admin ada musholla kada kak,tanya_toko,template
+669,"enak banget kemarin, ada menu yg harganya dibawah 10 ribu ga ae",tanya_menu,template
+670,nasgor belacan harganya berapa kah,tanya_menu,template
+671,Sebaiknya tambah menu es teh ya,ulasan,template
+672,mix platter harganya brp,tanya_menu,template
+673,nasi goreng harganya brp?,tanya_menu,template
+674,siapa pelatih timmnas sekarang,lainnya,template
+675,bisa pesan buat jam 12 siang ga dong?,pesan,template
+676,"kemarin makan di sini enak banget, jam operasional hari sabtu gimana??",tanya_toko,template
+677,kak admin bisa minta nasi goreng pokpok telur ga pedas,tanya_menu,template
+678,"mau kasih masukan, nasi goreng katsuuu telur nya kurang matang",ulasan,template
+679,"bg bang, porsinya pas bgt!",ulasan,template
+680,Halo kak bisa makan di tempat ga tuh!,tanya_toko,template
+681,pesan lewta mana,pesan,template
+682,kritik dikit: tambah pilihan minuman dong terus tolong tambahin meja.,ulasan,template
+683,permisi ada colokan ga,tanya_toko,template
+684,bang jun mau pesan nasgor ktasu pake saos gojuchang bang?,pesan,template
+685,"btw, ada nasi goreng apa aja bang",tanya_menu,template
+686,Halo kak saran: pesannan ga datang datang,ulasan,template
+687,"kemarin makan di sini, saosnya pelit bgt ya",ulasan,template
+688,Halo kak lewat mana kalo dari big mall,tanya_toko,template
+689,jam operasional hari sabtu gimana nih,tanya_toko,template
+690,"halo bang, ayam katsu harganya berapa?",tanya_menu,template
+691,"bang jun halo bang, ada prkiran ga nih?",tanya_toko,template
+692,"kemarin makan di sini, saos bbq nya mantap",ulasan,template
+693,"saran: saran aja, buka lebih malam nih",ulasan,template
+694,bang jun ada musholla ga,tanya_toko,template
+695,Min mau pesan nasi goreng telur orak arik pake saos mayo,pesan,template
+696,kak admin lokasinya dimana??,tanya_toko,template
+697,kak ada musholla ndak ya?,tanya_toko,template
+698,patokannya apa bang,tanya_toko,template
+699,kak bisa reservasi meja ga bang,pesan,template
+700,kak nasgor pokpok sama mie goreng pokpok bedanya apa kak,tanya_menu,template
+701,nasi goreng sosis saos bbq atau salted egg enakan mana kah?,tanya_menu,template
+702,misi bang kecewa banar sm mie goreng pokpok nya bang,ulasan,template
+703,permisi pesan lewat mana deh,pesan,template
+704,halo kak berapa harga ayam katsu ae?,tanya_menu,template
+705,jam operasional hari sabtu gmana,tanya_toko,template
+706,misi bang handak psn mie goreng telur pakeee saos bbq,pesan,template
+707,kritik dikit: nungu lama banget,ulasan,template
+708,Bisa request nasgor sosis tanpa timun ae,tanya_menu,template
+709,Lokasinyaaa dimana?,tanya_toko,template
+710,skarang buka ga tuh?,tanya_toko,template
+711,lewat mana kalo dari unmul,tanya_toko,template
+712,"bang, pelayanannya ramah terus pesanan ga datang datang",ulasan,template
+713,"kemarin makan di sini, mejanya kotor terus recommended deh buat anak kos.",ulasan,template
+714,tes salam kenal tuh?,lainnya,template
+715,bs request mie goreng katsu tanpa timun dong?,tanya_menu,template
+716,brp harga pokpok bang?,tanya_menu,template
+717,"mau kasih masukan, pesanan saya salah terus buka cabang di dekat kampus dong ae",ulasan,template
+718,siapa presiden indonesia sekarang dong,lainnya,template
+719,Siapa wali kota samarinda sekarang nih,lainnya,template
+720,saos bbq rasanya gimaan,tanya_menu,template
+721,mnta link google maps nya,tanya_toko,template
+722,bs takeaway ga mie bangjades kah?,tanya_menu,template
+723,misi bang likn pemesanannya mana,pesan,template
+724,inflasi itu apaa sih kak,lainnya,template
+725,Bisa pesan buat jam 12 siang ga,pesan,template
+726,hai kak iyaa kak,lainnya,template
+727,harga paket data hari ini brp ya?,lainnya,template
+728,Selaat siang dong,lainnya,template
+729,halo kak handak pesan nasi goreng telur orak arik pake saos bbq tuh,pesan,template
+730,halo kak ada tempat duduk di luar ga,tanya_toko,template
+731,lokasinya dimana kah?,tanya_toko,template
+732,bs reservasi meja ga deh,pesan,template
+733,ada info film murah ndak tuh,lainnya,template
+734,porsi mix platter banyak ndak dong,tanya_menu,template
+735,Halo kak saos keju nya mantap,ulasan,template
+736,telur dadar harganya brp,tanya_menu,template
+737,"Permisi ayam pokpok bs dibungkus ga, nasinya dipisah",tanya_menu,template
+738,bang udah nunggu 30 menit ga ada kabar terus kenyang banget dan murah deh!,ulasan,template
+739,rasanya konsisten tiap beli ya.,ulasan,template
+740,bisa tambah ekstra nasi di ayam katsu?,tanya_menu,template
+741,permisi ukurran mie bangjades segede apa,tanya_menu,template
+742,kak ukuran nasi goreng segede apa bang?,tanya_menu,template
+743,kedai bangjun dimana pang kak,tanya_toko,template
+744,kak minta link google maps nya dong?,tanya_toko,template
+745,hari senin buka kada kak,tanya_toko,template
+746,"min oh iya, pokpok satu ya tuh",pesan,template
+747,"Mau kasih masukan, porsinya sedikit ga sebandign harga.",ulasan,template
+748,"kak halo bang, ada colokan ga kak",tanya_toko,template
+749,nasgor kampung adaa isian apa aja,tanya_menu,template
+750,permisi pesan nasi goreng belacan 4 ya?,pesan,template
+751,halo saran: porsinya sedikit kada sebanding harga kah,ulasan,template
+752,ada parkiran kada bang,tanya_toko,template
+753,halo ada musholla kada,tanya_toko,template
+754,kak admin bisa request mie goreng tanpa timun,tanya_menu,template
+755,ada promo buat mahasiswwa ga deh,lainnya,template
+756,pesanan grabfood sy sampe mana dong??,lainnya,template
+757,order ayam ktsu dua porsi nih,pesan,template
+758,hari rabu buka sampe jam brp,tanya_toko,template
+759,Bang nasi goreng sosis saos kari atau mentai enakan mana,tanya_menu,template
+760,kak admin nasi goreng sosis itu apa sih kah,tanya_menu,template
+761,porsi chicken kattsu banyak ga kak?,tanya_menu,template
+762,terima kasih bang terima kasih bang,lainnya,template
+763,mauuu pesan nasi kotak buat syukuran ya,pesan,template
+764,bisa ngutang dulu ga ae?,lainnya,template
+765,"tadi udah mampir, makasih ya, mau pesen nasi goreng pokpok telur sama nasi goreng gila",pesan,template
+766,tolong tambah parkiran terus cepet bgt masaknya.,ulasan,template
+767,kak admin saran: buka cabang di dekat kampus dong,ulasan,template
+768,halo kak minta link google maps nya deh,tanya_toko,template
+769,ada minuman apa ae kak,tanya_menu,template
+770,ada cabang lain kada dong,tanya_toko,template
+771,"bang, pesanan ga datang datang, tapi porsinya pas banget kak",ulasan,template
+772,level pedas nasi goreng kampung brp ya,tanya_menu,template
+773,"enak banget kemarin, kedainya di jalan apa nih",tanya_toko,template
+774,kak bisa pre order katsu ga nih?,pesan,template
+775,pesan nasi goreng katsu telur 3 ya,pesan,template
+776,Lokasinyaaa dimana bang,tanya_toko,template
+777,Bisa minta nasgor belacan ga pedas,tanya_menu,template
+778,telur dadar hargnya berapa,tanya_menu,template
+779,"tadi udah mampir, makasih ya, ada nasi goreng apa aja ya",tanya_menu,template
+780,bisaaa kerja sm endorse ga,lainnya,template
+781,okeee siap,lainnya,template
+782,Bg ada menu yg harganya dibawah 20 ribu ga,tanya_menu,template
+783,"ayam katsu bisa dibungkus ga, nasinya dipisah kak",tanya_menu,template
+784,bisa bungkus chicken katsu ga kak??,tanya_menu,template
+785,iya kak kak,lainnya,template
+786,nasgor belacan saos salted egg atau padang enakan manna,tanya_menu,template
+787,"mksh bang, makanannya enak, rasanya konsisten tiap beli!",ulasan,template
+788,"kak boleh order dulu nasi goreng pokpok, ntar diambl jam jam 1 siang kak?",pesan,template
+789,"permisi tadi udah mampir, makasih ya, mau tanya mix platter itu yg mana",tanya_menu,template
+790,kritik dikit: buka cabang di dekat kampus dong tuh,ulasan,template
+791,rekomendasi menu yang ga pedes donng,tanya_menu,template
+792,bisa ngutang dulu ndak bang?,lainnya,template
+793,selamat siang bang,lainnya,template
+794,halo level pedas nasii goreng belacan brp ya,tanya_menu,template
+795,"Permisi halo bang, nasi greng pokpok telur satuuu ya?",pesan,template
+796,"udah sering beli di sini, kedai bangjun dimana sih",tanya_toko,template
+797,Skor persib semalam brp ya,lainnya,template
+798,Siapa gubernur katlim sekarang?,lainnya,template
+799,bang rekomendasi menu yang ga pedes dong nih?,tanya_menu,template
+800,bisa request chicken pokpok tanpa kecap,tanya_menu,template

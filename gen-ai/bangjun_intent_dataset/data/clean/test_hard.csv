@@ -1,0 +1,101 @@
+id,pesan,label
+1,"tadi dikasih saos yg salah, minta mentai dikasih barbeque",ulasan
+2,bantu kerjain tugas struktur data dong,lainnya
+3,buka jam berapa senin,tanya_toko
+4,mie bangjades 2 ya bang,pesan
+5,reservasi mejanya lewat wa aja kah,pesan
+6,"pokpok bisa dibungkus ga, mau dibawa ke kos",tanya_menu
+7,ayamnya pake dada atau paha,tanya_menu
+8,"saran aja bang, tambahin menu minuman dingin",ulasan
+9,saya pesan satu mix platter,pesan
+10,cuaca di samarinda lagi hujan terus ya,lainnya
+11,"jumat bukanya jam berapa, mau sekalian abis jumatan",tanya_toko
+12,harga katsu 15 itu udah sama nasi?,tanya_menu
+13,mau pesan tapi bingung caranya,pesan
+14,aku mau nasi goreng sosis 1 sama telur dadar,pesan
+15,bisa ga dibooking satu ruangan buat ulang tahun,pesan
+16,"enakan saos apa sih buat pokpok, bingung",tanya_menu
+17,tolong share loc nya,tanya_toko
+18,"ada colokan buat ngecas laptop ga, mau ngerjain skripsi",tanya_toko
+19,kok lama banget sih pesanan ga dtg2,ulasan
+20,porsinya makin dikit ya sekarang,ulasan
+21,wifi nya kenceng ga,tanya_toko
+22,ada kursi roda akses ga,tanya_toko
+23,ada kos kosan kosong deket sini,lainnya
+24,bang jun lagi di mana sekarang,lainnya
+25,pokpoknya keras bgt kyk kelamaan digoreng,ulasan
+26,gmn kesananya kalo dari jl pramuka,tanya_toko
+27,minggu bukanya sampe tengah malam kah,tanya_toko
+28,"kenapa sih selalu habis nasinya tiap malam, kecewa",ulasan
+29,"katsu keju 1, pokpok mentai 1 yaa",pesan
+30,min kedainya buka ga skrg? udh jam 9 mlm,tanya_toko
+31,bang saya booking meja jam 7 malam buat 6 orang,pesan
+32,hari rabu buka lebih pagi kan?,tanya_toko
+33,bang bisa minta katsunya potong kecil2 ga,tanya_menu
+34,"buka cabang di kampus lain dong, pasti laku",ulasan
+35,alamatnya yg di belatuk 3 itu kan? masuknya dari mana,tanya_toko
+36,mau kerja sama endorse instagram,lainnya
+37,ada promo gofood ga,lainnya
+38,"dimana sih lokasinya, di maps ga ketemu",tanya_toko
+39,ordernya lewat mana kalo ga di tempat,pesan
+40,tolong dong yg masak jangan sambil main hp,ulasan
+41,tolong dibungkus pokpok 3 porsi atas nama rizky,pesan
+42,"ada tempat parkir motor ga, bawa motor soalnya",tanya_toko
+43,es teh ada ga,tanya_menu
+44,pre order buat besok siang bisa ga,pesan
+45,nasi goreng telur nya telur apa,tanya_menu
+46,"pelayanannya bagus, abangnya ramah",ulasan
+47,"oke siap, nanti saya kabarin",lainnya
+48,kk pokpok sma katsu lbh bnyk yg mn porsinya,tanya_menu
+49,makasih bang,lainnya
+50,ayamnya kurang matang kayaknya tadi,ulasan
+51,kedai bangjun yg deket kampus bukan sih,tanya_toko
+52,kamu ini bot atau orang,lainnya
+53,gimana cara pesan lewat qr,pesan
+54,"bisa utang dulu ga bang, tanggal tua",lainnya
+55,tau tempat fotokopi dekat sini ga,lainnya
+56,enak sih tapi kemahalan buat mahasiswa,ulasan
+57,"mau jemput pesanan 15 menit lagi, katsu mentai 1",pesan
+58,saos mentai nya manis ga? takut eneg,tanya_menu
+59,ada kartu member ga,lainnya
+60,pesanan grabfood saya kok belum nyampe,lainnya
+61,bisa campur saos keju sama mentai ga di katsu,tanya_menu
+62,mix platter itu isinya apa aja kah,tanya_menu
+63,ada musholla deket situ ga,tanya_toko
+64,ada yg 10 ribuan ga,tanya_menu
+65,"kritik dikit ya, mejanya lengket",ulasan
+66,sambal matahnya kurang pedes menurutku,ulasan
+67,oke thx,lainnya
+68,"makasih bang, kenyang banget kemarin",ulasan
+69,kamis tutup jam brp,tanya_toko
+70,harganya naik kah? kok bayarnya jadi lebih mahal,ulasan
+71,mau pesan katsu 2 sama es teh 2 bisa,pesan
+72,bisa ga nasi goreng kampungnya ga pake telur,tanya_menu
+73,"katsunya enak tp nasinya kebanyakan, kurangin dikit lah",ulasan
+74,nasi goreng belacan baunya nyengat ga kah,tanya_menu
+75,"katsunya enak banget kemarin, bisa takeaway ga?",tanya_menu
+76,"mantap bang, bakal balik lagi",ulasan
+77,"pesan dulu ya bang, 4 katsu",pesan
+78,kentang goreng nya porsi gede ga,tanya_menu
+79,"kmrn pesen nasgor gila rasanya aneh, ga enak bgt",ulasan
+80,"yg ga pedes ada ga bang, adekku ga bisa pedes",tanya_menu
+81,"nomor owner nya berapa, mau pesan banyak",pesan
+82,"tempatnya panas, tolong tambah kipas",ulasan
+83,nasgor gila tuh gila nya di apanya wkwk,tanya_menu
+84,buka lowongan part time ga,lainnya
+85,bisa pesan 40 porsi nasi goreng buat acara himpunan,pesan
+86,mie bangjades isinya apa ya penasaran,tanya_menu
+87,tempatnya indoor atau outdoor,tanya_toko
+88,ada diskon mahasiswa ga bang,lainnya
+89,pesen nasgor gila 1 ga pedas ya,pesan
+90,cara masak katsu yg renyah gimana,lainnya
+91,bang buka pas hari raya ga,tanya_toko
+92,"saya wartawan kampus, bisa wawancara owner",lainnya
+93,bisa pesan buat 30 orang jam 12 hari sabtu,pesan
+94,deket unmul ga bang kedainya,tanya_toko
+95,mau borong kentang goreng 20 porsi,pesan
+96,worth it banget buat harga segitu,ulasan
+97,siapa yang menang semalam,lainnya
+98,bisa nongkrong lama ga disana,tanya_toko
+99,gojuchang tuh rasa apa sih?,tanya_menu
+100,harga katsu di grabfood kok lebih mahal,lainnya

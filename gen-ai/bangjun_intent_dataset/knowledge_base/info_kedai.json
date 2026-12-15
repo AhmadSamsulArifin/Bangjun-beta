@@ -1,0 +1,33 @@
+{
+  "_catatan": "Nilai berawalan PLACEHOLDER harus diganti sebelum RAG dipakai. Jam buka dan alamat sudah dikonfirmasi.",
+  "nama": "Kedai Bangjun",
+  "alamat": "Jl. Belatuk III no 61, Temindung Permai, Kec. Sungai Pinang, Kota Samarinda, Kalimantan Timur 75242",
+  "patokan": [
+    "PLACEHOLDER: patokan 1 (mis. dekat ...)",
+    "PLACEHOLDER: patokan 2 (mis. sebelah ...)",
+    "PLACEHOLDER: arah dari Jl. Pramuka / kampus terdekat"
+  ],
+  "link_google_maps": "PLACEHOLDER: https://maps.app.goo.gl/XXXXXXXX",
+  "jam_operasional": {
+    "senin":  {"buka": "08:00", "tutup": "21:00"},
+    "selasa": {"buka": "08:00", "tutup": "21:00"},
+    "rabu":   {"buka": "07:00", "tutup": "22:00"},
+    "kamis":  {"buka": "08:00", "tutup": "22:00"},
+    "jumat":  {"buka": "09:00", "tutup": "21:00"},
+    "sabtu":  {"buka": "08:00", "tutup": "21:00"},
+    "minggu": {"buka": "08:00", "tutup": "23:59"}
+  },
+  "zona_waktu": "WITA",
+  "kontak_pemesanan_whatsapp": "082344654743",
+  "link_halaman_pemesanan": "PLACEHOLDER: https://URL-HALAMAN-PEMESANAN",
+  "fasilitas": {
+    "parkir": "PLACEHOLDER",
+    "wifi": "PLACEHOLDER",
+    "colokan": "PLACEHOLDER",
+    "toilet": "PLACEHOLDER",
+    "musholla": "PLACEHOLDER",
+    "ac_atau_kipas": "PLACEHOLDER",
+    "area_duduk": "PLACEHOLDER"
+  },
+  "pembayaran": ["tunai", "QRIS statis"]
+}

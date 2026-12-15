@@ -1,0 +1,392 @@
+# ==============================================================================
+# Konfigurasi googleapis/mcp-toolbox (Format Flat v1.0+) — Bangjun Digital Hub
+# Mendukung pencarian semantik (embeddedBy Gemini) + SQL terstruktur (Hybrid RAG)
+# ==============================================================================
+
+kind: source
+name: bangjun-pg
+type: postgres
+host: ${PGHOST:127.0.0.1}
+port: ${PGPORT:5432}
+database: ${PGDATABASE:bangjun_dev}
+user: ${PGUSER:postgres}
+password: ${PGPASSWORD:}
+queryParams:
+  sslmode: ${PGSSLMODE:prefer}
+---
+kind: embeddingModel
+name: gemini-embedder
+type: gemini
+model: ${GEMINI_EMBEDDING_MODEL:gemini-embedding-001}
+apiKey: ${GOOGLE_API_KEY}
+dimension: 768
+---
+kind: tool
+name: search_menu_and_sauces_semantic
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Cari informasi deskripsi menu makanan, rekomendasi, porsi, serta karakter rasa
+  dan tingkat kepedasan 11 varian saus Kedai Bangjun menggunakan kesamaan semantik (vector search).
+parameters:
+  - name: query_text
+    type: string
+    description: Pertanyaan atau kata kunci pencarian menu/saus dalam bahasa Indonesia.
+    embeddedBy: gemini-embedder
+statement: |
+  SELECT
+    k.chunk_id,
+    k.doc_type,
+    k.title,
+    k.category,
+    COALESCE(m.price, k.price_rp) AS price_rp,
+    COALESCE(m.available, TRUE) AS available_now,
+    k.has_sauce,
+    k.spice_level,
+    k.is_verified,
+    k.content,
+    ROUND(rag_cosine_similarity(k.embedding, $1)::numeric, 4) AS similarity
+  FROM rag_kb_chunks k
+  LEFT JOIN menu_items m ON LOWER(m.name) = LOWER(k.title)
+  WHERE k.doc_type IN ('menu', 'sauce')
+  ORDER BY similarity DESC
+  LIMIT 6;
+---
+kind: tool
+name: filter_catalog_by_price_or_category
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Daftar katalog menu dan harga resmi Kedai Bangjun (termasuk status ketersediaan stok live
+  dari tabel menu_items jika ada) dengan filter opsional batas harga maksimum dan kata kunci kategori/nama.
+  Gunakan ini untuk pertanyaan daftar menu lengkap, menu termurah, menu di bawah harga tertentu, atau cek stok habis.
+parameters:
+  - name: max_price_rp
+    type: integer
+    description: Batas harga maksimum dalam Rupiah (isi 1000000 jika tidak ada batas harga).
+  - name: keyword
+    type: string
+    description: Kata kunci kategori atau nama menu (isi string kosong '' untuk menampilkan semua kategori).
+statement: |
+  SELECT
+    k.title AS menu_name,
+    k.category,
+    COALESCE(m.price, k.price_rp) AS price_rp,
+    COALESCE(m.available, TRUE) AS available_now,
+    COALESCE(m.has_sauce, k.has_sauce) AS has_sauce,
+    k.content AS detail
+  FROM rag_kb_chunks k
+  LEFT JOIN menu_items m ON LOWER(m.name) = LOWER(k.title)
+  WHERE k.doc_type = 'menu'
+    AND k.price_rp IS NOT NULL
+    AND COALESCE(m.price, k.price_rp) <= $1
+    AND (
+      $2 = ''
+      OR LOWER(k.title) LIKE '%' || LOWER($2) || '%'
+      OR LOWER(k.category) LIKE '%' || LOWER($2) || '%'
+      OR LOWER(k.content) LIKE '%' || LOWER($2) || '%'
+    )
+  ORDER BY COALESCE(m.price, k.price_rp) ASC, k.title ASC
+  LIMIT 25;
+---
+kind: tool
+name: search_store_and_faq_semantic
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Cari informasi seputar Kedai Bangjun (fasilitas seperti WiFi/parkir/musholla/colokan,
+  kebijakan takeaway, custom pedas, minuman, delivery, pembayaran, dan FAQ umum) secara semantik.
+parameters:
+  - name: query_text
+    type: string
+    description: Pertanyaan pelanggan mengenai fasilitas, kebijakan, atau FAQ kedai.
+    embeddedBy: gemini-embedder
+statement: |
+  SELECT
+    chunk_id,
+    doc_type,
+    title,
+    category,
+    is_verified,
+    content,
+    ROUND(rag_cosine_similarity(embedding, $1)::numeric, 4) AS similarity
+  FROM rag_kb_chunks
+  WHERE doc_type IN ('store_info', 'faq')
+  ORDER BY similarity DESC
+  LIMIT 5;
+---
+kind: tool
+name: get_store_operational_summary
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Ambil informasi resmi jam buka operasional lengkap Senin-Minggu (WITA), alamat lengkap
+  Kedai Bangjun di Samarinda, kontak WhatsApp admin, serta metode pembayaran resmi.
+parameters: []
+statement: |
+  SELECT
+    chunk_id,
+    title,
+    category,
+    is_verified,
+    content
+  FROM rag_kb_chunks
+  WHERE doc_type = 'store_info'
+  ORDER BY chunk_id ASC;
+---
+kind: tool
+name: get_best_seller_menu
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Ambil daftar menu terlaris (best seller) Kedai Bangjun berbasis riwayat transaksi terbayar
+  pada 7 sampai 30 hari terakhir dari tabel order_items dan orders, terfilter stok tersedia
+  (menu_items.available = true), termasuk varian saus yang paling sering dipilih pelanggan.
+  Gunakan untuk pertanyaan menu terlaris, best seller, paling sering dipesan, atau favorit pelanggan.
+parameters:
+  - name: days
+    type: integer
+    description: Rentang hari terakhir yang dianalisis (nilai valid 7 sampai 30; gunakan 30 untuk default bulanan atau 7 untuk mingguan).
+  - name: limit_count
+    type: integer
+    description: Jumlah maksimum menu terlaris yang dikembalikan (1 sampai 10; default 5).
+statement: |
+  SELECT
+    m.name AS menu_name,
+    m.category,
+    m.price AS price_rp,
+    m.has_sauce,
+    m.available AS available_now,
+    SUM(oi.qty)::int AS total_qty_sold,
+    COUNT(DISTINCT o.id)::int AS total_orders,
+    MODE() WITHIN GROUP (ORDER BY oi.sauce)
+      FILTER (WHERE oi.sauce IS NOT NULL AND oi.sauce <> '') AS top_sauce,
+    LEAST(GREATEST($1::int, 7), 30) AS period_days
+  FROM order_items oi
+  JOIN orders o ON o.id = oi.order_id
+  JOIN menu_items m
+    ON (oi.menu_item_id IS NOT NULL AND m.id = oi.menu_item_id)
+    OR (oi.menu_item_id IS NULL AND LOWER(m.name) = LOWER(oi.name))
+  WHERE o.payment_status = 'paid'
+    AND m.available = TRUE
+    AND o.created_at >= now() - make_interval(days => LEAST(GREATEST($1::int, 7), 30))
+    AND LOWER(m.name) NOT LIKE 'ekstra%'
+  GROUP BY m.id, m.name, m.category, m.price, m.has_sauce, m.available
+  ORDER BY total_qty_sold DESC, total_orders DESC, m.name ASC
+  LIMIT LEAST(GREATEST($2::int, 1), 10);
+---
+kind: tool
+name: build_budget_meal_combos
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Rekomendasi paket hemat / budget builder deterministik untuk pelanggan (misalnya
+  "punya Rp25.000 buat kenyang + camilan" atau "budget 20rb dapat apa aja").
+  Menghitung kombinasi menu yang sedang tersedia (available = true) beserta total harga pasti
+  dan sisa anggaran tanpa melebihi batas budget pelanggan.
+parameters:
+  - name: budget_rp
+    type: integer
+    description: Total anggaran maksimum pelanggan dalam Rupiah (contoh 25000 untuk Rp25.000).
+  - name: include_snack
+    type: boolean
+    description: Isi true jika pelanggan menginginkan makanan utama ditambah camilan/snack, atau false jika bebas (paket hemat/menu tunggal).
+statement: |
+  WITH live_menu AS (
+    SELECT
+      k.title AS name,
+      k.category,
+      COALESCE(m.price, k.price_rp)::int AS price_rp,
+      COALESCE(m.available, TRUE) AS available_now,
+      COALESCE(m.has_sauce, k.has_sauce) AS has_sauce,
+      CASE
+        WHEN k.category IN ('Katsu & Pokpok', 'Nasi Goreng', 'Mie') THEN 'main'
+        WHEN LOWER(k.title) IN ('nugget', 'kentang goreng') THEN 'snack'
+        ELSE 'addon'
+      END AS role
+    FROM rag_kb_chunks k
+    LEFT JOIN menu_items m ON LOWER(m.name) = LOWER(k.title)
+    WHERE k.doc_type = 'menu'
+      AND k.price_rp IS NOT NULL
+      AND COALESCE(m.available, TRUE) = TRUE
+  ),
+  main_plus_snack_raw AS (
+    SELECT
+      0 AS tier,
+      'makanan_utama_plus_camilan' AS combo_type,
+      a.name || ' + ' || b.name AS combo_name,
+      a.category AS main_category,
+      a.name AS item_1,
+      a.price_rp AS price_1_rp,
+      a.has_sauce AS item_1_has_sauce,
+      b.name AS item_2,
+      b.price_rp AS price_2_rp,
+      (a.price_rp + b.price_rp)::int AS total_price_rp,
+      (GREATEST($1::int, 0) - (a.price_rp + b.price_rp))::int AS remaining_budget_rp,
+      ROW_NUMBER() OVER (
+        PARTITION BY a.category, b.name
+        ORDER BY a.has_sauce DESC, a.price_rp DESC, a.name ASC
+      ) AS rn
+    FROM live_menu a
+    JOIN live_menu b ON a.role = 'main' AND b.role = 'snack'
+    WHERE (a.price_rp + b.price_rp) <= GREATEST($1::int, 0)
+  ),
+  main_plus_snack AS (
+    SELECT
+      tier, combo_type, combo_name, item_1, price_1_rp, item_1_has_sauce,
+      item_2, price_2_rp, total_price_rp, remaining_budget_rp
+    FROM main_plus_snack_raw
+    WHERE rn <= 2
+  ),
+  main_plus_addon_raw AS (
+    SELECT
+      1 AS tier,
+      'makanan_utama_plus_tambahan' AS combo_type,
+      a.name || ' + ' || b.name AS combo_name,
+      a.name AS item_1,
+      a.price_rp AS price_1_rp,
+      a.has_sauce AS item_1_has_sauce,
+      b.name AS item_2,
+      b.price_rp AS price_2_rp,
+      (a.price_rp + b.price_rp)::int AS total_price_rp,
+      (GREATEST($1::int, 0) - (a.price_rp + b.price_rp))::int AS remaining_budget_rp,
+      ROW_NUMBER() OVER (
+        PARTITION BY a.category
+        ORDER BY (a.price_rp + b.price_rp) DESC, a.has_sauce DESC, a.name ASC
+      ) AS rn
+    FROM live_menu a
+    JOIN live_menu b ON a.role = 'main' AND b.role = 'addon'
+    WHERE (a.price_rp + b.price_rp) <= GREATEST($1::int, 0)
+      AND NOT ($2::boolean AND EXISTS (SELECT 1 FROM main_plus_snack))
+  ),
+  main_plus_addon AS (
+    SELECT
+      tier, combo_type, combo_name, item_1, price_1_rp, item_1_has_sauce,
+      item_2, price_2_rp, total_price_rp, remaining_budget_rp
+    FROM main_plus_addon_raw
+    WHERE rn <= 2
+  ),
+  single_main_raw AS (
+    SELECT
+      2 AS tier,
+      'menu_utama_tunggal' AS combo_type,
+      a.name AS combo_name,
+      a.name AS item_1,
+      a.price_rp AS price_1_rp,
+      a.has_sauce AS item_1_has_sauce,
+      NULL::text AS item_2,
+      0 AS price_2_rp,
+      a.price_rp::int AS total_price_rp,
+      (GREATEST($1::int, 0) - a.price_rp)::int AS remaining_budget_rp,
+      ROW_NUMBER() OVER (
+        PARTITION BY a.category
+        ORDER BY a.price_rp DESC, a.has_sauce DESC, a.name ASC
+      ) AS rn
+    FROM live_menu a
+    WHERE a.role = 'main'
+      AND a.price_rp <= GREATEST($1::int, 0)
+      AND (NOT $2::boolean OR NOT EXISTS (SELECT 1 FROM main_plus_snack))
+  ),
+  single_main AS (
+    SELECT
+      tier, combo_type, combo_name, item_1, price_1_rp, item_1_has_sauce,
+      item_2, price_2_rp, total_price_rp, remaining_budget_rp
+    FROM single_main_raw
+    WHERE rn <= 2
+  ),
+  single_snack AS (
+    SELECT
+      3 AS tier,
+      'camilan_tunggal' AS combo_type,
+      b.name AS combo_name,
+      b.name AS item_1,
+      b.price_rp AS price_1_rp,
+      FALSE AS item_1_has_sauce,
+      NULL::text AS item_2,
+      0 AS price_2_rp,
+      b.price_rp::int AS total_price_rp,
+      (GREATEST($1::int, 0) - b.price_rp)::int AS remaining_budget_rp
+    FROM live_menu b
+    WHERE b.role = 'snack'
+      AND b.price_rp <= GREATEST($1::int, 0)
+      AND NOT EXISTS (SELECT 1 FROM main_plus_snack)
+      AND NOT EXISTS (SELECT 1 FROM single_main)
+  ),
+  combined AS (
+    SELECT * FROM main_plus_snack
+    UNION ALL
+    SELECT * FROM main_plus_addon
+    UNION ALL
+    SELECT * FROM single_main
+    UNION ALL
+    SELECT * FROM single_snack
+  )
+  SELECT
+    combo_type,
+    combo_name,
+    item_1,
+    price_1_rp,
+    item_1_has_sauce,
+    item_2,
+    price_2_rp,
+    total_price_rp,
+    remaining_budget_rp
+  FROM combined
+  ORDER BY tier ASC, total_price_rp DESC, combo_name ASC
+  LIMIT 8;
+---
+kind: tool
+name: get_kitchen_busyness_realtime
+type: postgres-sql
+source: bangjun-pg
+description: >-
+  Ambil informasi kesibukan dapur Kedai Bangjun secara real-time berdasarkan jumlah
+  pesanan hari ini (zona waktu WITA / Asia/Makassar) yang berstatus 'baru' atau 'diproses',
+  beserta total porsi aktif, kategori kesibukan, dan estimasi waktu tunggu masak.
+  Gunakan untuk pertanyaan seperti "lagi rame nggak?", "masaknya lama nggak?", atau "antrean dapur padat?".
+parameters: []
+statement: |
+  WITH active_orders AS (
+    SELECT o.id, o.status
+    FROM orders o
+    WHERE o.status IN ('baru', 'diproses')
+      AND (o.created_at AT TIME ZONE 'Asia/Makassar')::date = (now() AT TIME ZONE 'Asia/Makassar')::date
+  ),
+  active_items AS (
+    SELECT COALESCE(SUM(oi.qty), 0)::int AS total_portions
+    FROM order_items oi
+    JOIN active_orders ao ON ao.id = oi.order_id
+  )
+  SELECT
+    COUNT(*) FILTER (WHERE status = 'baru')::int AS orders_baru,
+    COUNT(*) FILTER (WHERE status = 'diproses')::int AS orders_diproses,
+    COUNT(*)::int AS total_active_orders,
+    (SELECT total_portions FROM active_items) AS total_active_portions,
+    CASE
+      WHEN COUNT(*) = 0 THEN 'sepi'
+      WHEN COUNT(*) <= 3 THEN 'normal'
+      WHEN COUNT(*) <= 7 THEN 'cukup_ramai'
+      ELSE 'ramai'
+    END AS busyness_level,
+    CASE
+      WHEN COUNT(*) = 0 THEN '5-10 menit'
+      WHEN COUNT(*) <= 3 THEN '10-15 menit'
+      WHEN COUNT(*) <= 7 THEN '15-25 menit'
+      ELSE '25-35 menit'
+    END AS estimated_wait_range
+  FROM active_orders;
+---
+kind: toolset
+name: menu_toolset
+tools:
+  - search_menu_and_sauces_semantic
+  - filter_catalog_by_price_or_category
+  - get_best_seller_menu
+  - build_budget_meal_combos
+---
+kind: toolset
+name: store_toolset
+tools:
+  - get_store_operational_summary
+  - search_store_and_faq_semantic
+  - get_kitchen_busyness_realtime
