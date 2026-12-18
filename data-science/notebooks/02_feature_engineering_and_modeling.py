@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import joblib
+from sklearn.base import clone
 from sklearn.linear_model import Ridge
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
@@ -14,30 +15,22 @@ df = df.sort_values("date").reset_index(drop=True)
 
 # =====================================================================
 # 2. FEATURE ENGINEERING (BEBAS DATA LEAKAGE)
-# Catatan: Seluruh fitur lag & rolling menggunakan .shift(1) agar hanya
-# memakai informasi masa lalu (t-1 ke belakang), tidak membocorkan target hari-t.
 # =====================================================================
 df["dayofweek_num"] = df["date"].dt.dayofweek
 
-# Fitur historis untuk target BERAS
 df["beras_lag_1"] = df["beras_used_kg"].shift(1)
 df["beras_lag_7"] = df["beras_used_kg"].shift(7)
 df["beras_rolling_mean_7"] = df["beras_used_kg"].shift(1).rolling(window=7).mean()
 
-# Fitur historis untuk target AYAM
 df["ayam_lag_1"] = df["ayam_used_kg"].shift(1)
 df["ayam_lag_7"] = df["ayam_used_kg"].shift(7)
 df["ayam_rolling_mean_7"] = df["ayam_used_kg"].shift(1).rolling(window=7).mean()
 
-# Hapus 7 baris awal yang bernilai NaN akibat pergeseran lag_7
 df_model = df.dropna().reset_index(drop=True)
-
-# Simpan dataset hasil feature engineering untuk keperluan dokumentasi/audit
 df_model.to_csv("data-science/data/featured_daily_sales.csv", index=False)
 
 # =====================================================================
 # 3. TRAIN-TEST SPLIT BERBASIS WAKTU (CHRONOLOGICAL SPLIT 80:20)
-# Tidak menggunakan random shuffle agar tidak terjadi data leakage!
 # =====================================================================
 split_idx = int(len(df_model) * 0.8)
 train_df = df_model.iloc[:split_idx]
@@ -51,7 +44,7 @@ features_beras = ["dayofweek_num", "is_weekend", "is_semester_break", "beras_lag
 features_ayam = ["dayofweek_num", "is_weekend", "is_semester_break", "ayam_lag_1", "ayam_lag_7", "ayam_rolling_mean_7"]
 
 # =====================================================================
-# 4. PELATIHAN & PERBANDINGAN MINIMAL 2 MODEL FORECASTING
+# 4. PELATIHAN & PERBANDINGAN MINIMAL 2 MODEL FORECASTING (DENGAN CLONE)
 # =====================================================================
 models = {
     "Ridge Regression": Ridge(alpha=1.0, random_state=42),
@@ -68,8 +61,9 @@ def evaluate_target(target_col, feature_cols, label_name):
     best_name = ""
     
     for name, model in models.items():
-        model.fit(X_train, y_train)
-        preds = model.predict(X_test)
+        candidate = clone(model)
+        candidate.fit(X_train, y_train)
+        preds = candidate.predict(X_test)
         
         mae = mean_absolute_error(y_test, preds)
         rmse = root_mean_squared_error(y_test, preds)
@@ -77,7 +71,7 @@ def evaluate_target(target_col, feature_cols, label_name):
         
         if mae < best_mae:
             best_mae = mae
-            best_model = model
+            best_model = candidate
             best_name = name
             
     print(f"--> Model Terbaik ({label_name}): {best_name} (MAE: {best_mae:.2f} kg)\n")
